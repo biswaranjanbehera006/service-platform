@@ -25,15 +25,66 @@
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     >
 
-    <style>
+    
+        
 
-        body{
+
+
+<style>
+
+    body{
 
     background:#020617;
 
     color:#ffffff;
+        }
 
-}
+  
+
+        <!-- PAGE LOADER -->
+<div
+    id="pageLoader"
+    class="position-fixed top-0 start-0 w-100 h-100 d-none bg-dark"
+    style="z-index:99999;"
+>
+
+    <div class="d-flex justify-content-center align-items-center h-100">
+
+        <div
+            class="spinner-border text-light"
+            style="width:4rem;height:4rem;"
+        ></div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loader = document.getElementById("pageLoader");
+
+    document.querySelectorAll(".booking-loader-btn").forEach(btn => {
+
+        btn.addEventListener("click", function () {
+
+            loader.classList.remove("d-none");
+
+        });
+
+    });
+
+    window.addEventListener("load", function () {
+
+        loader.classList.add("d-none");
+
+    });
+
+});
+
+</script>
+
 
         /* ===================================== */
         /* 🚀 FUTURISTIC NAVBAR */
@@ -515,7 +566,7 @@
         blur(16px);
 
         padding:
-        16px 0;
+        8px 0;
 
         border-bottom:
         1px solid rgba(255,255,255,0.08);
@@ -625,7 +676,7 @@
         0.3s ease;
 
         padding:
-        10px 16px !important;
+        8px 16px !important;
 
     }
 
@@ -696,7 +747,7 @@
     .login-btn{
 
         padding:
-        11px 30px;
+        9px 28px;
 
         border-radius:
         50px;
@@ -744,7 +795,7 @@
     .register-btn{
 
         padding:
-        11px 30px;
+        9px 28px;
 
         border-radius:
         50px;

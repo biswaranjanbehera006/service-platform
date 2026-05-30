@@ -2,30 +2,28 @@
 
 {% block content %}
 
-<!-- HERO SECTION -->
-<section class="hero-section overflow-hidden position-relative">
+<!-- ===================================== -->
+<!-- PREMIUM HERO SECTION -->
+<!-- ===================================== -->
+
+<section class="hero-section overflow-hidden position-relative mt-0 pt-0">
 
     <!-- BACKGROUND -->
     <div class="hero-bg"></div>
 
-    <div class="container position-relative z-1">
+    <div class="container pt-0 mt-0">
 
         <div class="row align-items-center min-vh-100 g-5">
 
-            <!-- LEFT CONTENT -->
+            <!-- LEFT -->
             <div class="col-lg-6 text-white">
 
-                <!-- BADGE -->
-                <div class="hero-badge mb-4">
 
-                    🚀 NEXT GENERATION PLATFORM
-
-                </div>
 
                 <!-- TITLE -->
-                <h1 class="hero-title fw-bold mb-4">
+                <h1 class="display-2 fw-bold lh-sm mb-4">
 
-                    Modern
+                    Professional Home
 
                     <span class="text-info">
 
@@ -33,12 +31,17 @@
 
                     </span>
 
+                    At Your Doorstep
+
                 </h1>
 
                 <!-- DESCRIPTION -->
-                <p class="hero-text mb-5">
+                <p class="fs-5 text-light opacity-75 mb-5">
 
-                    Connect with trusted professionals instantly with a futuristic and secure digital experience.
+                    Book trusted electricians, plumbers,
+                    cleaners, AC technicians, beauty experts
+                    and many more verified professionals
+                    within minutes.
 
                 </p>
 
@@ -47,18 +50,18 @@
 
                     <a
                         href="#services"
-                        class="btn hero-btn-primary btn-lg rounded-pill px-5 py-3"
+                        class="btn btn-info text-dark btn-lg rounded-pill px-5 py-3 fw-semibold booking-loader-btn"
                     >
 
-                        <i class="bi bi-search me-2"></i>
+                        <i class="bi bi-lightning-charge-fill me-2"></i>
 
-                        Explore Services
+                        Book Service Now
 
                     </a>
 
                     <a
                         href="/users/register/"
-                        class="btn hero-btn-outline btn-lg rounded-pill px-5 py-3"
+                        class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-semibold"
                     >
 
                         <i class="bi bi-person-plus-fill me-2"></i>
@@ -69,50 +72,121 @@
 
                 </div>
 
-                <!-- FEATURE BOX -->
+                <!-- STATS -->
                 <div class="row g-4">
 
-                    <!-- BOX -->
-                    <div class="col-md-6">
+                    <div class="col-4">
 
-                        <div class="feature-card h-100">
+                        <div class="text-center">
 
-                            <i class="bi bi-stars text-warning display-5"></i>
+                            <h2 class="fw-bold text-info">
 
-                            <h3 class="fw-bold mt-4">
+                                {{ total_customers }}+
 
-                                Smart Booking
+                            </h2>
 
-                            </h3>
+                            <small class="text-light">
 
-                            <p class="text-light opacity-75 mb-0">
+                                Customers
 
-                                AI powered intelligent booking system.
-
-                            </p>
+                            </small>
 
                         </div>
 
                     </div>
 
-                    <!-- BOX -->
+                    <div class="col-4">
+
+                        <div class="text-center">
+
+                            <h2 class="fw-bold text-warning">
+
+                                {{ total_providers }}+
+
+                            </h2>
+
+                            <small class="text-light">
+
+                                Providers
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <div class="text-center">
+
+                            <h2 class="fw-bold text-success">
+
+                                {{ total_bookings }}+
+
+                            </h2>
+
+                            <small class="text-light">
+
+                                Bookings
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FEATURE CARDS -->
+                <div class="row g-4 mt-4">
+
                     <div class="col-md-6">
 
-                        <div class="feature-card h-100">
+                        <div class="card bg-dark border-secondary h-100">
 
-                            <i class="bi bi-shield-check text-info display-5"></i>
+                            <div class="card-body p-4">
 
-                            <h3 class="fw-bold mt-4">
+                                <i class="bi bi-stars text-warning display-5"></i>
 
-                                Secure Platform
+                                <h5 class="fw-bold mt-3">
 
-                            </h3>
+                                    Smart Booking
 
-                            <p class="text-light opacity-75 mb-0">
+                                </h5>
 
-                                Fully verified and trusted platform.
+                                <p class="text-light opacity-75 mb-0">
 
-                            </p>
+                                    Fast and seamless booking experience.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="card bg-dark border-secondary h-100">
+
+                            <div class="card-body p-4">
+
+                                <i class="bi bi-shield-check text-info display-5"></i>
+
+                                <h5 class="fw-bold mt-3">
+
+                                    Trusted Experts
+
+                                </h5>
+
+                                <p class="text-light opacity-75 mb-0">
+
+                                    Verified and background checked providers.
+
+                                </p>
+
+                            </div>
 
                         </div>
 
@@ -122,77 +196,87 @@
 
             </div>
 
-            <!-- RIGHT IMAGE -->
-            <div class="col-lg-6">
+            <!-- RIGHT -->
+<div class="col-lg-6">
 
-                <div class="hero-image-wrapper">
+    <div class="position-relative m-0 p-0">
+        <div >
+        <img
+            src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1400&auto=format&fit=crop"
+            class="img-fluid w-100 rounded-5 shadow-lg d-block"
+            alt="Service Platform"
+            style="
+                height:650px;
+                object-fit:cover;
+                margin-top:0;
 
-                    <!-- IMAGE -->
-                    <img
-                        src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1400&auto=format&fit=crop"
-                        class="img-fluid hero-image"
+            "
+        >
+        </div>
+
+                    <!-- FLOATING CARD -->
+                    <div
+                        class="card shadow-lg border-0 position-absolute bottom-0 start-0 translate-middle-y bg-white"
+                        style="max-width:300px;"
                     >
 
-                    <!-- FLOAT CARD -->
-                    <div class="floating-card">
+                        <div class="card-body">
 
-                        <div class="d-flex align-items-center mb-3">
+                            <div class="d-flex align-items-center mb-3">
 
-                            <div class="floating-icon me-3">
+                                <i class="bi bi-check-circle-fill text-success fs-2 me-3"></i>
 
-                                <i class="bi bi-check-circle-fill text-success fs-3"></i>
+                                <div>
 
-                            </div>
+                                    <h6 class="fw-bold mb-0">
 
-                            <div>
+                                        Verified Professionals
 
-                                <h6 class="fw-bold mb-1">
+                                    </h6>
 
-                                    Verified Professionals
+                                    <small class="text-muted">
 
-                                </h6>
+                                        Background Checked
 
-                                <small class="text-muted">
+                                    </small>
 
-                                    Background checked experts
-
-                                </small>
+                                </div>
 
                             </div>
 
-                        </div>
+                            <div class="row text-center">
 
-                        <div class="d-flex justify-content-between">
+                                <div class="col-6">
 
-                            <div>
+                                    <h5 class="fw-bold text-warning">
 
-                                <h4 class="fw-bold mb-0 text-warning">
+                                        4.9★
 
-                                    4.9★
+                                    </h5>
 
-                                </h4>
+                                    <small class="text-muted">
 
-                                <small class="text-muted">
+                                        Rating
 
-                                    Ratings
+                                    </small>
 
-                                </small>
+                                </div>
 
-                            </div>
+                                <div class="col-6">
 
-                            <div>
+                                    <h5 class="fw-bold text-info">
 
-                                <h4 class="fw-bold text-info mb-0">
+                                        24/7
 
-                                    24/7
+                                    </h5>
 
-                                </h4>
+                                    <small class="text-muted">
 
-                                <small class="text-muted">
+                                        Support
 
-                                    Support
+                                    </small>
 
-                                </small>
+                                </div>
 
                             </div>
 
@@ -209,6 +293,39 @@
     </div>
 
 </section>
+
+<!-- HERO CSS -->
+<style>
+
+.hero-section{
+    padding:0;
+    margin:0;
+    min-height:100vh;
+}
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at top left,#0ea5e920,transparent 40%),
+    radial-gradient(circle at bottom right,#7c3aed20,transparent 40%);
+    z-index:0;
+}
+
+@media(max-width:991px){
+
+    .hero-section{
+        padding:0;
+        margin:0;
+    }
+
+    .hero-section .display-2{
+        font-size:2.5rem;
+    }
+
+}
+
+</style>
 
 <!-- SEARCH SECTION -->
 <section class="search-section py-5">
