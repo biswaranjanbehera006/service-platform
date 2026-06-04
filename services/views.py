@@ -97,9 +97,23 @@ def services_page(request):
 
     services = Service.objects.all()
 
+    categories = Category.objects.all()
+
     context = {
 
-        'services': services
+        'services': services,
+
+        'categories': categories,
+
+        'total_customers': User.objects.filter(
+            role='customer'
+        ).count(),
+
+        'total_providers': User.objects.filter(
+            role='provider'
+        ).count(),
+
+        'total_bookings': Booking.objects.count(),
     }
 
     return render(
@@ -107,7 +121,6 @@ def services_page(request):
         'services/services.html',
         context
     )
-
 
 
 

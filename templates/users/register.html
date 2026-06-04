@@ -875,53 +875,45 @@ body::after{
 
                                     </div>
 
-                                    <!-- SERVICES -->
-                                    <div class="mt-4">
+                                    <!-- SERVICE DROPDOWN -->
+<div class="mt-4">
 
-                                        <label class="form-label">
+    <label class="form-label">
 
-                                            Select Services
+        Select Service
 
-                                        </label>
+    </label>
 
-                                        <div class="row g-3">
+    <div class="glass-input">
 
-                                            {% for service in form.services.field.queryset %}
+        <select
+            name="service"
+            id="service"
+            class="form-select"
+            required
+        >
 
-                                            <div class="col-md-6">
+            <option value="">
 
-                                                <div class="service-box">
+                Choose Service
 
-                                                    <div class="form-check">
+            </option>
 
-                                                        <input
-                                                            class="form-check-input"
-                                                            type="checkbox"
-                                                            name="services"
-                                                            value="{{ service.id }}"
-                                                            id="service{{ service.id }}"
-                                                        >
+            {% for service in form.services.field.queryset %}
 
-                                                        <label
-                                                            class="form-check-label"
-                                                            for="service{{ service.id }}"
-                                                        >
+            <option value="{{ service.id }}">
 
-                                                            {{ service.name }}
+                {{ service.name }}
 
-                                                        </label>
+            </option>
 
-                                                    </div>
+            {% endfor %}
 
-                                                </div>
+        </select>
 
-                                            </div>
+    </div>
 
-                                            {% endfor %}
-
-                                        </div>
-
-                                    </div>
+</div>
 
                                 </div>
 

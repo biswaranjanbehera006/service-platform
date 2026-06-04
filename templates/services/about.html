@@ -1,81 +1,69 @@
 {% extends 'base.html' %}
-
 {% block content %}
 
-<!-- HERO SECTION -->
 <section class="about-hero position-relative overflow-hidden">
-
-    <!-- GLOW -->
     <div class="hero-glow glow-1"></div>
     <div class="hero-glow glow-2"></div>
 
     <div class="container position-relative z-1">
-
-        <div class="row align-items-center min-vh-100 g-5">
+        <div class="row align-items-center gy-5">
 
             <!-- LEFT -->
             <div class="col-lg-6 text-white">
 
-                <!-- BADGE -->
                 <div class="hero-badge mb-4">
+                    ⭐ Trusted Home Service Platform
+                </div>
 
-                    🚀 ABOUT SERVICEHUB
+                <h1 class="hero-title fw-bold mb-4">
+                    Trusted Home
+                    <span class="gradient-text">Service Platform</span>
+                </h1>
+
+                <p class="hero-description">
+                    ServiceHub connects customers with trusted and verified professionals
+                    for plumbing, electrician, cleaning, salon, AC repair and many more services.
+                </p>
+
+                <p class="hero-subtext">
+                    Making home services simple, secure and accessible for everyone.
+                </p>
+
+                <div class="hero-stats glass-card">
+
+                    <div class="stat-box">
+                        <h3 class="text-info fw-bold">
+                            {{ total_customers|default:"1200" }}+
+                        </h3>
+                        <small>Customers</small>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3 class="text-warning fw-bold">
+                            {{ total_providers|default:"150" }}+
+                        </h3>
+                        <small>Providers</small>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3 class="text-success fw-bold">
+                            {{ total_services|default:"40" }}+
+                        </h3>
+                        <small>Services</small>
+                    </div>
 
                 </div>
 
-                <!-- TITLE -->
-                <h1 class="hero-title fw-bold mb-4">
-
-                    Trusted Home
-
-                    <span class="gradient-text">
-
-                        Service Platform
-
-                    </span>
-
-                </h1>
-
-                <!-- DESC -->
-                <p class="hero-description mb-4">
-
-                    ServiceHub connects customers with
-                    verified professionals for home services
-                    like AC repair, electrician, plumbing,
-                    salon, cleaning and more.
-
-                </p>
-
-                <p class="hero-subtext mb-5">
-
-                    Our mission is to make home services
-                    easy, secure and accessible for everyone.
-
-                </p>
-
-                <!-- BUTTONS -->
                 <div class="d-flex flex-wrap gap-3">
 
-                    <a
-                        href="/services/"
-                        class="hero-btn-primary"
-                    >
-
+                    <a href="/services/" class="hero-btn-primary">
                         <i class="bi bi-grid-fill me-2"></i>
-
                         Explore Services
-
                     </a>
 
-                    <a
-                        href="/contact/"
-                        class="hero-btn-outline"
-                    >
-
+                    <a href="/contact/" class="hero-btn-outline">
                         <i class="bi bi-envelope-fill me-2"></i>
-
                         Contact Us
-
                     </a>
 
                 </div>
@@ -89,34 +77,23 @@
 
                     <img
                         src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop"
+                        alt="ServiceHub"
                         class="hero-image"
                     >
 
-                    <!-- FLOAT CARD -->
                     <div class="floating-card">
 
                         <div class="d-flex align-items-center mb-3">
 
                             <div class="floating-icon me-3">
-
                                 <i class="bi bi-patch-check-fill text-success fs-3"></i>
-
                             </div>
 
                             <div>
-
-                                <h6 class="fw-bold mb-1">
-
-                                    Verified Experts
-
-                                </h6>
-
+                                <h6 class="fw-bold mb-1">Verified Experts</h6>
                                 <small class="text-muted">
-
-                                    Trusted professionals
-
+                                    Trusted Professionals
                                 </small>
-
                             </div>
 
                         </div>
@@ -124,35 +101,13 @@
                         <div class="d-flex justify-content-between">
 
                             <div>
-
-                                <h4 class="fw-bold text-info mb-0">
-
-                                    10K+
-
-                                </h4>
-
-                                <small class="text-muted">
-
-                                    Customers
-
-                                </small>
-
+                                <h4 class="fw-bold text-info mb-0">10K+</h4>
+                                <small class="text-muted">Customers</small>
                             </div>
 
                             <div>
-
-                                <h4 class="fw-bold text-warning mb-0">
-
-                                    24/7
-
-                                </h4>
-
-                                <small class="text-muted">
-
-                                    Support
-
-                                </small>
-
+                                <h4 class="fw-bold text-warning mb-0">24/7</h4>
+                                <small class="text-muted">Support</small>
                             </div>
 
                         </div>
@@ -164,793 +119,890 @@
             </div>
 
         </div>
-
     </div>
-
 </section>
 
-<!-- STATS -->
-<section class="stats-section py-5">
+<style>
+body{
+    background:
+    radial-gradient(circle at top left,#312e81 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#0891b2 0%,transparent 30%),
+    linear-gradient(135deg,#020617,#06142f,#020617);
+    overflow-x:hidden;
+}
 
+.about-hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:90px 0;
+    position:relative;
+}
+
+.glass-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border-radius:24px;
+}
+
+.hero-glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.25;
+}
+
+.glow-1{
+    width:350px;
+    height:350px;
+    background:#7c3aed;
+    top:-100px;
+    left:-100px;
+}
+
+.glow-2{
+    width:350px;
+    height:350px;
+    background:#06b6d4;
+    bottom:-100px;
+    right:-100px;
+}
+
+.hero-badge{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:50px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    font-weight:600;
+}
+
+.hero-title{
+    font-size:clamp(3rem,7vw,6rem);
+    line-height:1.1;
+}
+
+.gradient-text{
+    background:linear-gradient(135deg,#06b6d4,#38bdf8,#7dd3fc);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-description{
+    color:#cbd5e1;
+    font-size:1.15rem;
+    line-height:1.9;
+}
+
+.hero-subtext{
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+.hero-stats{
+    display:flex;
+    gap:15px;
+    padding:20px;
+    margin-bottom:30px;
+}
+
+.stat-box{
+    flex:1;
+    text-align:center;
+}
+
+.stat-box small{
+    color:#94a3b8;
+}
+
+.hero-btn-primary{
+    padding:15px 32px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#7c3aed,#06b6d4);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.hero-btn-outline{
+    padding:15px 32px;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,.15);
+    color:#fff;
+    text-decoration:none;
+    backdrop-filter:blur(10px);
+}
+
+.hero-image-wrapper{
+    position:relative;
+}
+
+.hero-image{
+    width:100%;
+    max-width:520px;
+    height:450px;
+    object-fit:cover;
+    border-radius:30px;
+    animation:floatImage 5s ease-in-out infinite;
+}
+
+@keyframes floatImage{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.floating-card{
+    position:absolute;
+    left:-30px;
+    bottom:-30px;
+    width:280px;
+    background:#fff;
+    border-radius:24px;
+    padding:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.floating-icon{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+</style>
+<!-- STATS SECTION -->
+
+<section class="stats-section py-5">
     <div class="container">
+
+        <div class="text-center mb-5">
+            <div class="hero-badge mb-4">
+                📊 OUR ACHIEVEMENTS
+            </div>
+
+            <h2 class="section-title text-white">
+                Growing Every Day
+            </h2>
+
+            <p class="section-desc mx-auto">
+                Trusted by thousands of customers and service providers across multiple categories.
+            </p>
+        </div>
 
         <div class="row g-4">
 
-            <!-- CARD -->
             <div class="col-lg-3 col-md-6">
-
                 <div class="stats-card text-center h-100">
-
                     <i class="bi bi-people-fill display-4 text-info"></i>
 
                     <h2 class="fw-bold mt-4 text-white">
-
-                        {{ total_customers }}+
-
+                        {{ total_customers|default:"1200" }}+
                     </h2>
 
                     <p class="text-light opacity-75 mb-0">
-
                         Happy Customers
-
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- CARD -->
             <div class="col-lg-3 col-md-6">
-
                 <div class="stats-card text-center h-100">
-
                     <i class="bi bi-person-workspace display-4 text-success"></i>
 
                     <h2 class="fw-bold mt-4 text-white">
-
-                        {{ total_providers }}+
-
+                        {{ total_providers|default:"150" }}+
                     </h2>
 
                     <p class="text-light opacity-75 mb-0">
-
                         Verified Providers
-
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- CARD -->
             <div class="col-lg-3 col-md-6">
-
                 <div class="stats-card text-center h-100">
-
                     <i class="bi bi-calendar-check-fill display-4 text-warning"></i>
 
                     <h2 class="fw-bold mt-4 text-white">
-
-                        {{ total_bookings }}+
-
+                        {{ total_bookings|default:"5000" }}+
                     </h2>
 
                     <p class="text-light opacity-75 mb-0">
-
                         Completed Bookings
-
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- CARD -->
             <div class="col-lg-3 col-md-6">
-
                 <div class="stats-card text-center h-100">
-
                     <i class="bi bi-tools display-4 text-danger"></i>
 
                     <h2 class="fw-bold mt-4 text-white">
-
-                        {{ total_services }}+
-
+                        {{ total_services|default:"40" }}+
                     </h2>
 
                     <p class="text-light opacity-75 mb-0">
-
                         Services
-
                     </p>
-
                 </div>
-
             </div>
 
         </div>
 
     </div>
-
 </section>
 
-<!-- WHY CHOOSE -->
-<section class="why-section py-5">
+<!-- WHY CHOOSE US -->
 
+<section class="why-section py-5">
     <div class="container">
 
-        <!-- HEADER -->
         <div class="text-center mb-5">
 
             <div class="hero-badge mb-4">
-
                 ⭐ WHY CHOOSE US
-
             </div>
 
-            <h2 class="section-title fw-bold text-white">
-
+            <h2 class="section-title text-white">
                 Reliable & Secure Platform
-
             </h2>
 
             <p class="section-desc mx-auto">
-
-                We provide professional and trusted
-                home services with complete security.
-
+                We provide premium home services through verified professionals,
+                secure bookings and excellent customer support.
             </p>
 
         </div>
 
-        <!-- FEATURES -->
         <div class="row g-4">
 
-            <!-- CARD -->
             <div class="col-lg-4">
-
                 <div class="feature-card text-center h-100">
 
                     <div class="feature-icon bg-primary-subtle">
-
                         <i class="bi bi-shield-check text-primary"></i>
-
                     </div>
 
                     <h4 class="fw-bold text-white mt-4">
-
                         Verified Professionals
-
                     </h4>
 
-                    <p class="text-light opacity-75 mb-0">
-
-                        All providers are verified and
-                        background checked for safety.
-
+                    <p class="text-light opacity-75">
+                        Every provider is verified and background checked for safety.
                     </p>
 
                 </div>
-
             </div>
 
-            <!-- CARD -->
             <div class="col-lg-4">
-
                 <div class="feature-card text-center h-100">
 
                     <div class="feature-icon bg-warning-subtle">
-
                         <i class="bi bi-lightning-charge-fill text-warning"></i>
-
                     </div>
 
                     <h4 class="fw-bold text-white mt-4">
-
                         Fast Booking
-
                     </h4>
 
-                    <p class="text-light opacity-75 mb-0">
-
-                        Book professional services instantly
-                        with a smooth experience.
-
+                    <p class="text-light opacity-75">
+                        Book services instantly with a smooth and secure process.
                     </p>
 
                 </div>
-
             </div>
 
-            <!-- CARD -->
             <div class="col-lg-4">
-
                 <div class="feature-card text-center h-100">
 
                     <div class="feature-icon bg-danger-subtle">
-
                         <i class="bi bi-star-fill text-danger"></i>
-
                     </div>
 
                     <h4 class="fw-bold text-white mt-4">
-
-                        Top Rated Service
-
+                        Top Rated Services
                     </h4>
 
-                    <p class="text-light opacity-75 mb-0">
-
-                        Trusted by thousands of customers
-                        with excellent ratings.
-
+                    <p class="text-light opacity-75">
+                        Thousands of customers trust our platform every day.
                     </p>
 
                 </div>
-
             </div>
 
         </div>
 
     </div>
-
 </section>
 
-<!-- TEAM -->
-<section class="team-section py-5">
+<style>
+.section-title{
+    font-size:clamp(2.2rem,5vw,3.5rem);
+    font-weight:800;
+}
 
+.section-desc{
+    max-width:700px;
+    color:#cbd5e1;
+    font-size:1.1rem;
+}
+
+.stats-card,
+.feature-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:30px;
+    backdrop-filter:blur(15px);
+    transition:.4s;
+}
+
+.stats-card{
+    padding:40px 30px;
+}
+
+.feature-card{
+    padding:45px 35px;
+}
+
+.stats-card:hover,
+.feature-card:hover{
+    transform:translateY(-12px);
+    border-color:#06b6d4;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.35),
+        0 0 25px rgba(6,182,212,.25);
+}
+
+.feature-icon{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+}
+
+@media(max-width:991px){
+
+    .hero-stats{
+        flex-direction:column;
+    }
+
+    .stat-box{
+        width:100%;
+    }
+
+    .section-title{
+        font-size:2.2rem;
+    }
+
+}
+</style>
+<!-- TEAM SECTION -->
+
+<section class="team-section py-5">
     <div class="container">
 
-        <!-- HEADER -->
         <div class="text-center mb-5">
-
             <div class="hero-badge mb-4">
-
                 👨‍💻 OUR TEAM
-
             </div>
 
-            <h2 class="section-title fw-bold text-white">
-
+            <h2 class="section-title text-white">
                 Meet Our Experts
-
             </h2>
 
             <p class="section-desc mx-auto">
-
-                Passionate people behind ServiceHub
-
+                Dedicated professionals working behind the scenes to deliver
+                exceptional home service experiences.
             </p>
-
         </div>
 
-        <!-- TEAM -->
         <div class="row g-4 justify-content-center">
 
-            <!-- MEMBER -->
             <div class="col-lg-4 col-md-6">
-
-                <div class="team-card text-center h-100">
+                <div class="team-card h-100">
 
                     <img
                         src="https://randomuser.me/api/portraits/men/32.jpg"
                         class="team-image"
+                        alt="John Smith"
                     >
 
-                    <div class="team-body">
-
+                    <div class="team-body text-center">
                         <h4 class="fw-bold text-white">
-
                             John Smith
-
                         </h4>
 
                         <p class="text-info mb-3">
-
                             Founder & CEO
-
                         </p>
 
                         <div class="social-icons">
-
                             <i class="bi bi-facebook"></i>
                             <i class="bi bi-instagram"></i>
                             <i class="bi bi-linkedin"></i>
-
                         </div>
-
                     </div>
 
                 </div>
-
             </div>
 
-            <!-- MEMBER -->
             <div class="col-lg-4 col-md-6">
-
-                <div class="team-card text-center h-100">
+                <div class="team-card h-100">
 
                     <img
                         src="https://randomuser.me/api/portraits/women/44.jpg"
                         class="team-image"
+                        alt="Sarah Wilson"
                     >
 
-                    <div class="team-body">
-
+                    <div class="team-body text-center">
                         <h4 class="fw-bold text-white">
-
                             Sarah Wilson
-
                         </h4>
 
                         <p class="text-info mb-3">
-
                             Operations Manager
-
                         </p>
 
                         <div class="social-icons">
-
                             <i class="bi bi-facebook"></i>
                             <i class="bi bi-instagram"></i>
                             <i class="bi bi-linkedin"></i>
-
                         </div>
-
                     </div>
 
                 </div>
-
             </div>
 
-            <!-- MEMBER -->
             <div class="col-lg-4 col-md-6">
-
-                <div class="team-card text-center h-100">
+                <div class="team-card h-100">
 
                     <img
                         src="https://randomuser.me/api/portraits/men/55.jpg"
                         class="team-image"
+                        alt="David Miller"
                     >
 
-                    <div class="team-body">
-
+                    <div class="team-body text-center">
                         <h4 class="fw-bold text-white">
-
                             David Miller
-
                         </h4>
 
                         <p class="text-info mb-3">
-
                             Technical Lead
-
                         </p>
 
                         <div class="social-icons">
-
                             <i class="bi bi-facebook"></i>
                             <i class="bi bi-instagram"></i>
                             <i class="bi bi-linkedin"></i>
-
                         </div>
-
                     </div>
 
                 </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+
+<section class="faq-section py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <div class="hero-badge mb-4">
+                ❓ FAQ
+            </div>
+
+            <h2 class="section-title text-white">
+                Frequently Asked Questions
+            </h2>
+
+            <p class="section-desc mx-auto">
+                Find answers to common questions about our platform and services.
+            </p>
+        </div>
+
+        <div class="accordion custom-faq" id="faqAccordion">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button
+                        class="accordion-button"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq1">
+                        How do I book a service?
+                    </button>
+                </h2>
+
+                <div id="faq1" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        Browse services, select your preferred provider,
+                        and click the Book Now button.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq2">
+                        Are service providers verified?
+                    </button>
+                </h2>
+
+                <div id="faq2" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        Yes. Every provider goes through a verification
+                        and approval process before joining our platform.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq3">
+                        Can I cancel a booking?
+                    </button>
+                </h2>
+
+                <div id="faq3" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        Yes. Customers can cancel bookings from their dashboard
+                        before the service starts.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq4">
+                        Do you offer customer support?
+                    </button>
+                </h2>
+
+                <div id="faq4" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        Our support team is available 24/7 to help customers
+                        with bookings and service-related issues.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq5">
+                        How do payments work?
+                    </button>
+                </h2>
+
+                <div id="faq5" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        Payments can be made securely through available online
+                        payment methods or other supported options.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+.team-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:30px;
+    overflow:hidden;
+    backdrop-filter:blur(15px);
+    transition:.4s;
+}
+
+.team-card:hover{
+    transform:translateY(-12px);
+    border-color:#06b6d4;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.35),
+        0 0 25px rgba(6,182,212,.25);
+}
+
+.team-image{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.team-body{
+    padding:30px;
+}
+
+.social-icons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    color:#fff;
+    font-size:1.2rem;
+}
+
+.social-icons i{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.social-icons i:hover{
+    color:#06b6d4;
+}
+
+.custom-faq .accordion-item{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.custom-faq .accordion-button{
+    background:rgba(255,255,255,.05);
+    color:#fff;
+    box-shadow:none;
+}
+
+.custom-faq .accordion-button:not(.collapsed){
+    background:linear-gradient(135deg,#06b6d4,#7c3aed);
+    color:#fff;
+}
+
+.custom-faq .accordion-body{
+    background:rgba(255,255,255,.03);
+    color:#cbd5e1;
+}
+
+@media(max-width:991px){
+    .team-image{
+        height:280px;
+    }
+}
+</style>
+<!-- CTA SECTION -->
+
+<section class="cta-section py-5">
+    <div class="container">
+
+        <div class="cta-card text-center">
+
+            <div class="cta-icon mb-4">
+                🚀
+            </div>
+
+            <h2 class="display-5 fw-bold text-white mb-3">
+                Ready To Book A Service?
+            </h2>
+
+            <p class="text-light opacity-75 mb-4">
+                Join thousands of satisfied customers and connect with trusted professionals today.
+            </p>
+
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+
+                <a href="/services/" class="hero-btn-primary">
+                    <i class="bi bi-grid-fill me-2"></i>
+                    Explore Services
+                </a>
+
+                <a href="/contact/" class="hero-btn-outline">
+                    <i class="bi bi-envelope-fill me-2"></i>
+                    Contact Us
+                </a>
 
             </div>
 
         </div>
 
     </div>
-
 </section>
-
-<!-- ============================= -->
-<!-- MODERN CSS -->
-<!-- ============================= -->
 
 <style>
 
-    body{
+/* CTA */
 
-        background:
-        radial-gradient(circle at top left,#312e81 0%,transparent 30%),
-        radial-gradient(circle at bottom right,#0891b2 0%,transparent 30%),
-        linear-gradient(135deg,#020617,#06142f,#020617);
+.cta-card{
+    background:linear-gradient(
+        135deg,
+        rgba(124,58,237,.25),
+        rgba(6,182,212,.25)
+    );
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:30px;
+    padding:80px 40px;
+    backdrop-filter:blur(20px);
+    overflow:hidden;
+    position:relative;
+}
 
-        overflow-x:hidden;
+.cta-card::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+    top:-80px;
+    right:-80px;
+}
 
-    }
+.cta-icon{
+    font-size:4rem;
+}
+
+.cta-card:hover{
+    transform:translateY(-6px);
+    transition:.4s;
+}
+
+/* BUTTON HOVER */
+
+.hero-btn-primary,
+.hero-btn-outline{
+    transition:.35s ease;
+}
+
+.hero-btn-primary:hover{
+    color:#fff;
+    transform:translateY(-4px);
+    box-shadow:
+        0 10px 30px rgba(6,182,212,.35);
+}
+
+.hero-btn-outline:hover{
+    color:#fff;
+    background:rgba(255,255,255,.08);
+    transform:translateY(-4px);
+}
+
+/* CARD HOVER */
+
+.stats-card,
+.feature-card,
+.team-card{
+    transition:.4s;
+}
+
+.stats-card:hover,
+.feature-card:hover,
+.team-card:hover{
+    transform:translateY(-12px);
+}
+
+/* SECTION SPACING */
+
+.stats-section,
+.why-section,
+.team-section,
+.faq-section,
+.cta-section{
+    position:relative;
+    z-index:2;
+}
+
+/* MOBILE */
+
+@media(max-width:991px){
 
     .about-hero{
-
-        padding:120px 0 80px;
-
-        position:relative;
-
-    }
-
-    .hero-glow{
-
-        position:absolute;
-
-        border-radius:50%;
-
-        filter:blur(120px);
-
-        opacity:0.2;
-
-    }
-
-    .glow-1{
-
-        width:350px;
-
-        height:350px;
-
-        background:#7c3aed;
-
-        top:-100px;
-
-        left:-100px;
-
-    }
-
-    .glow-2{
-
-        width:350px;
-
-        height:350px;
-
-        background:#06b6d4;
-
-        bottom:-100px;
-
-        right:-100px;
-
-    }
-
-    .hero-badge{
-
-        display:inline-block;
-
-        padding:14px 30px;
-
-        border-radius:50px;
-
-        background:rgba(255,255,255,0.08);
-
-        border:1px solid rgba(255,255,255,0.08);
-
-        backdrop-filter:blur(15px);
-
-        color:white;
-
-        font-weight:600;
-
-        font-size:14px;
-
+        padding:60px 0;
+        min-height:auto;
     }
 
     .hero-title{
-
-        font-size:clamp(3rem,7vw,6rem);
-
-        line-height:1.1;
-
-        color:white;
-
+        font-size:2.6rem;
+        text-align:center;
     }
 
-    .gradient-text{
-
-        background:linear-gradient(
-            135deg,
-            #06b6d4,
-            #38bdf8,
-            #7dd3fc
-        );
-
-        -webkit-background-clip:text;
-
-        -webkit-text-fill-color:transparent;
-
-    }
-
-    .hero-description{
-
-        color:#cbd5e1;
-
-        font-size:1.2rem;
-
-        line-height:2;
-
-    }
-
+    .hero-description,
     .hero-subtext{
-
-        color:#94a3b8;
-
-        font-size:1rem;
-
-        line-height:1.9;
-
+        text-align:center;
     }
 
-    .hero-btn-primary{
-
-        padding:16px 34px;
-
-        border-radius:50px;
-
-        background:linear-gradient(
-            135deg,
-            #7c3aed,
-            #06b6d4,
-            #ec4899
-        );
-
-        color:white;
-
-        text-decoration:none;
-
-        font-weight:700;
-
-        transition:0.3s;
-
+    .hero-stats{
+        flex-direction:column;
     }
 
-    .hero-btn-primary:hover{
-
-        transform:translateY(-3px);
-
-        color:white;
-
-    }
-
-    .hero-btn-outline{
-
-        padding:16px 34px;
-
-        border-radius:50px;
-
-        border:1px solid rgba(255,255,255,0.15);
-
-        background:rgba(255,255,255,0.05);
-
-        color:white;
-
-        text-decoration:none;
-
-        font-weight:700;
-
-        backdrop-filter:blur(10px);
-
-    }
-
-    .hero-image{
-
+    .stat-box{
         width:100%;
-
-        height:600px;
-
-        object-fit:cover;
-
-        border-radius:35px;
-
-    }
-
-    .hero-image-wrapper{
-
-        position:relative;
-
     }
 
     .floating-card{
-
-        position:absolute;
-
-        bottom:-30px;
-
-        left:-30px;
-
-        background:white;
-
-        border-radius:28px;
-
-        padding:25px;
-
-        width:280px;
-
-        box-shadow:0 25px 50px rgba(0,0,0,0.25);
-
+        position:relative;
+        left:0;
+        bottom:0;
+        width:100%;
+        margin-top:20px;
     }
 
-    .floating-icon{
-
-        width:60px;
-
-        height:60px;
-
-        border-radius:50%;
-
-        background:#f1f5f9;
-
-        display:flex;
-
-        align-items:center;
-
-        justify-content:center;
-
-    }
-
-    .stats-card,
-    .feature-card,
-    .team-card{
-
-        background:rgba(255,255,255,0.05);
-
-        border:1px solid rgba(255,255,255,0.08);
-
-        border-radius:30px;
-
-        backdrop-filter:blur(15px);
-
-        transition:0.3s;
-
-    }
-
-    .stats-card{
-
-        padding:40px 30px;
-
-    }
-
-    .feature-card{
-
-        padding:45px 35px;
-
-    }
-
-    .team-card{
-
-        overflow:hidden;
-
-    }
-
-    .stats-card:hover,
-    .feature-card:hover,
-    .team-card:hover{
-
-        transform:translateY(-10px);
-
-        border-color:#06b6d4;
-
-    }
-
-    .feature-icon{
-
-        width:90px;
-
-        height:90px;
-
-        border-radius:50%;
-
-        margin:auto;
-
-        display:flex;
-
-        align-items:center;
-
-        justify-content:center;
-
-        font-size:2rem;
-
+    .hero-image{
+        max-width:100%;
+        height:350px;
     }
 
     .section-title{
-
-        font-size:3rem;
-
+        font-size:2.1rem;
     }
 
-    .section-desc{
+    .cta-card{
+        padding:50px 25px;
+    }
 
-        max-width:650px;
+}
 
-        color:#cbd5e1;
+@media(max-width:576px){
 
-        font-size:1.1rem;
+    .hero-title{
+        font-size:2.2rem;
+    }
 
+    .hero-btn-primary,
+    .hero-btn-outline{
+        width:100%;
+        text-align:center;
+    }
+
+    .cta-card{
+        padding:40px 20px;
     }
 
     .team-image{
-
-        width:100%;
-
-        height:320px;
-
-        object-fit:cover;
-
+        height:250px;
     }
 
-    .team-body{
-
-        padding:30px;
-
-    }
-
-    .social-icons{
-
-        display:flex;
-
-        justify-content:center;
-
-        gap:18px;
-
-        font-size:1.2rem;
-
-        color:white;
-
-    }
-
-    .social-icons i{
-
-        cursor:pointer;
-
-        transition:0.3s;
-
-    }
-
-    .social-icons i:hover{
-
-        color:#06b6d4;
-
-    }
-
-    @media(max-width:991px){
-
-        .about-hero{
-
-            padding:100px 0 70px;
-
-        }
-
-        .hero-title{
-
-            font-size:3rem;
-
-        }
-
-        .hero-image{
-
-            height:450px;
-
-        }
-
-        .floating-card{
-
-            position:relative;
-
-            left:0;
-
-            bottom:0;
-
-            width:100%;
-
-            margin-top:20px;
-
-        }
-
-        .section-title{
-
-            font-size:2.3rem;
-
-        }
-
-    }
+}
 
 </style>
 
