@@ -61,3 +61,6 @@ ServiceHub-Cleanup-Backup/
 *_review.txt
 *_upgrade.txt
 *_updated.txt
+
+# VS Code local settings
+.vscode/
