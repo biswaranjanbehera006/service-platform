@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'admin_panel/layout.html' %}
 
-{% block content %}
+{% block admin_content %}
 
 <!-- BOOTSTRAP ICONS -->
 <link
@@ -14,12 +14,12 @@
         background:
         linear-gradient(
             135deg,
-            #020617,
-            #0f172a,
-            #111827
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
         );
         min-height:100vh;
-        color:white;
+        color:#292824;
         overflow-x:hidden;
     }
 
@@ -28,26 +28,26 @@
     }
 
     .glass-card{
-        background:rgba(255,255,255,0.05);
-        border:1px solid rgba(255,255,255,0.08);
+        background:rgba(41,40,36,0.05);
+        border:1px solid rgba(41,40,36,0.08);
         backdrop-filter:blur(18px);
         -webkit-backdrop-filter:blur(18px);
         border-radius:28px;
-        box-shadow:0 10px 30px rgba(0,0,0,0.25);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
     }
 
     .text-muted{
-        color:rgba(255,255,255,0.65) !important;
+        color:rgba(41,40,36,0.65) !important;
     }
 
     h1,h2,h3,h4,h5,h6{
-        color:white;
+        color:#292824;
     }
 
     .custom-btn{
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        color:white;
+        background:rgba(41,40,36,0.06);
+        border:1px solid rgba(41,40,36,0.08);
+        color:#292824;
         border-radius:50px;
         padding:12px 24px;
         text-decoration:none;
@@ -62,10 +62,10 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
-        color:white;
+        color:#292824;
         transform:translateY(-2px);
     }
 
@@ -73,15 +73,15 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
         border:none;
     }
 
     .stat-card{
-        background:rgba(255,255,255,0.05);
-        border:1px solid rgba(255,255,255,0.08);
+        background:rgba(41,40,36,0.05);
+        border:1px solid rgba(41,40,36,0.08);
         border-radius:28px;
         padding:28px;
         height:100%;
@@ -101,7 +101,7 @@
         align-items:center;
         justify-content:center;
         font-size:1.8rem;
-        color:white;
+        color:#292824;
     }
 
     .bg-blue{
@@ -132,8 +132,8 @@
     }
 
 .table-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(41,40,36,0.05);
+    border:1px solid rgba(41,40,36,0.08);
     border-radius:28px;
     overflow:hidden;
     backdrop-filter:blur(16px);
@@ -147,9 +147,9 @@
     background:transparent !important;
     --bs-table-bg: transparent !important;
     --bs-table-striped-bg: transparent !important;
-    --bs-table-hover-bg: rgba(255,255,255,0.04) !important;
-    --bs-table-color: white !important;
-    color:white !important;
+    --bs-table-hover-bg: rgba(41,40,36,0.04) !important;
+    --bs-table-color: #292824 !important;
+    color:#292824 !important;
 }
 
 /* TABLE HEAD */
@@ -168,7 +168,7 @@
 
 .custom-table thead th{
     background:transparent !important;
-    color:white !important;
+    color:#292824 !important;
     border:none !important;
     padding:22px 18px !important;
     font-size:0.95rem;
@@ -189,15 +189,15 @@
 }
 
 .custom-table tbody tr:hover{
-    background:rgba(255,255,255,0.04) !important;
+    background:rgba(41,40,36,0.04) !important;
 }
 
 .custom-table tbody td{
     background:transparent !important;
-    border-color:rgba(255,255,255,0.06) !important;
+    border-color:rgba(41,40,36,0.06) !important;
     padding:20px 18px;
     vertical-align:middle;
-    color:rgba(255,255,255,0.88) !important;
+    color:rgba(41,40,36,0.88) !important;
 }
 
 /* REMOVE BOOTSTRAP WHITE */
@@ -206,8 +206,8 @@
     --bs-table-accent-bg: transparent !important;
     --bs-table-striped-bg: transparent !important;
     --bs-table-active-bg: transparent !important;
-    --bs-table-hover-bg: rgba(255,255,255,0.04) !important;
-    --bs-table-color: white !important;
+    --bs-table-hover-bg: rgba(41,40,36,0.04) !important;
+    --bs-table-color: #292824 !important;
 }
 
     .badge{
@@ -221,7 +221,7 @@
         border:none;
         border-radius:50px;
         padding:10px 18px;
-        color:white;
+        color:#292824;
         font-size:0.88rem;
         font-weight:600;
         text-decoration:none;
@@ -233,7 +233,7 @@
 
     .action-btn:hover{
         transform:translateY(-2px);
-        color:white;
+        color:#292824;
     }
 
     .edit-btn{
@@ -255,31 +255,33 @@
     }
 
     .modal-content{
-        background:#0f172a;
-        border:1px solid rgba(255,255,255,0.08);
-        color:white;
+        background:#f8f5ef;
+        border:1px solid rgba(41,40,36,0.08);
+        color:#292824;
     }
 
     .modal-header{
-        border-bottom:1px solid rgba(255,255,255,0.08);
+        border-bottom:1px solid rgba(41,40,36,0.08);
     }
 
     .form-control{
-        background:rgba(255,255,255,0.05) !important;
-        border:1px solid rgba(255,255,255,0.08) !important;
-        color:white !important;
+        background:rgba(41,40,36,0.05) !important;
+        border:1px solid rgba(41,40,36,0.08) !important;
+        color:#292824 !important;
         padding:12px 16px;
     }
 
     .form-control:focus{
-        box-shadow:none !important;
-        border-color:#06b6d4 !important;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
+        border-color:#a65f40 !important;
     }
 
     .empty-box{
         padding:70px 20px;
     }
 
+.form-select { background:#f8f5ef; color:#292824; border-color:#475569; }
+    .form-select option { background:#f8f5ef; color:#292824; }
 </style>
 
 <div class="container-fluid py-4 px-lg-4 px-3 admin-wrapper">
@@ -301,16 +303,14 @@
 
         <div class="d-flex flex-wrap gap-2">
 
-            <a
-                href="/admin-panel/dashboard/"
-                class="custom-btn"
-            >
-                <i class="bi bi-arrow-left me-2"></i>
-                Back
-            </a>
+            <a href="{% if request.GET.from == 'categories' %}{% url 'manage_categories' %}{% else %}{% url 'admin_dashboard' %}{% endif %}"
+   class="custom-btn">
+    <i class="bi bi-arrow-left me-2"></i>
+    Back
+</a>
 
             <a
-                href="{% url 'add_service' %}"
+                href="{% url 'add_service' %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}"
                 class="custom-btn add-btn"
             >
                 <i class="bi bi-plus-circle-fill me-2"></i>
@@ -337,7 +337,7 @@
                         </small>
 
                         <h2 class="fw-bold mt-2">
-                            {{ services|length }}
+                            {{ total_services }}
                         </h2>
 
                     </div>
@@ -365,7 +365,7 @@
                         </small>
 
                         <h2 class="fw-bold mt-2 text-success">
-                            {{ services|length }}
+                            {{ active_services }}
                         </h2>
 
                     </div>
@@ -410,6 +410,26 @@
 
     </div>
 
+    <form method="get" class="glass-card p-3 mb-4 row g-2 mx-0">
+        {% if request.GET.from == 'categories' %}
+        <input type="hidden" name="from" value="categories">
+        {% endif %}
+        <div class="col-md-4"><label for="search">Search</label><input id="search" class="form-control" name="q" value="{{ query }}" placeholder="Search services"></div>
+        <div class="col-md-3"><label for="category-filter">Category</label><select id="category-filter" class="form-select" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div>
+        <div class="col-md-3"><label for="status-filter">Status</label><select id="status-filter" class="form-select" name="status"><option value="">All statuses</option><option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option><option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option></select></div>
+<div class="col-md-2 d-flex align-items-end gap-2">
+
+    <button type="submit" class="custom-btn add-btn">
+        Filter
+    </button>
+
+    <a class="custom-btn"
+       href="{% url 'manage_services' %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}">
+        Reset
+    </a>
+
+</div>
+</form>
     <!-- TABLE -->
     <div class="table-card">
 
@@ -423,6 +443,9 @@
 
                         <th>#</th>
                         <th>Service Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
                         <th>Description</th>
                         <th>Providers</th>
                         <th>Created</th>
@@ -448,6 +471,9 @@
                             </div>
                         </td>
 
+                        <td>{{ service.category.name }}</td>
+                        <td>₹{{ service.price|floatformat:2 }}</td>
+                        <td>{% if service.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Inactive</span>{% endif %}</td>
                         <td>
                             <small class="text-light">
                                 {{ service.description|truncatewords:12|default:"No description" }}
@@ -456,7 +482,7 @@
 
                         <td>
                             <span class="badge bg-primary">
-                                {{ service.providers.count }} Providers
+                                {{ service.provider_count }} Providers
                             </span>
                         </td>
 
@@ -477,14 +503,10 @@
                                     Edit
                                 </button>
 
-                                <a
-                                    href="{% url 'delete_service' service.id %}"
-                                    class="action-btn delete-btn"
-                                    onclick="return confirm('Are you sure you want to delete this service?');"
-                                >
-                                    <i class="bi bi-trash-fill me-1"></i>
-                                    Delete
-                                </a>
+                                <form method="post" action="{% url 'delete_service' service.id %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}" onsubmit="return confirm('Delete this unused service?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="action-btn delete-btn"><i class="bi bi-trash-fill me-1"></i>Delete</button>
+                                </form>
 
                             </div>
 
@@ -492,6 +514,8 @@
 
                     </tr>
 
+                    {% empty %}
+                    <tr><td colspan="9" class="empty-box">No services found.</td></tr>
                     {% endfor %}
 
                 </tbody>
@@ -536,12 +560,14 @@
 
                 <form
                     method="POST"
-                    action="{% url 'edit_service' service.id %}"
+                    action="{% url 'edit_service' service.id %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}"
                     enctype="multipart/form-data"
                 >
 
                     {% csrf_token %}
-
+                    <div class="mb-4"><label class="form-label" for="category-{{ service.pk }}">Category</label><select id="category-{{ service.pk }}" name="category" class="form-select" required>{% for category in categories %}<option value="{{ category.pk }}" {% if category.pk == service.category_id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div>
+                    <div class="mb-4"><label class="form-label" for="price-{{ service.pk }}">Price (₹)</label><input id="price-{{ service.pk }}" type="number" name="price" min="0.01" step="0.01" value="{{ service.price|floatformat:'2u' }}" class="form-control" required></div>
+                    <div class="form-check mb-4"><input id="active-{{ service.pk }}" type="checkbox" name="is_active" class="form-check-input" {% if service.is_active %}checked{% endif %}><label for="active-{{ service.pk }}" class="form-check-label">Active service</label></div>
                     <div class="mb-4">
 
                         <label class="form-label fw-semibold">
@@ -568,7 +594,7 @@
                             name="description"
                             rows="4"
                             class="form-control rounded-3"
-                        >{{ service.description }}</textarea>
+                        >{{ service.description|default_if_none:"" }}</textarea>
 
                     </div>
 
@@ -623,4 +649,4 @@
 
 {% endfor %}
 
-{% endblock %}
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}

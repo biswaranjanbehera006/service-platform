@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'admin_panel/layout.html' %}
 
-{% block content %}
+{% block admin_content %}
 
 <!-- BOOTSTRAP ICONS -->
 <link
@@ -19,16 +19,16 @@
         background:
         linear-gradient(
             135deg,
-            #020617,
-            #0f172a,
-            #111827
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
         );
 
         min-height:
         100vh;
 
         color:
-        white;
+        #292824;
 
         overflow-x:
         hidden;
@@ -53,10 +53,10 @@
     .glass-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         backdrop-filter:
         blur(18px);
@@ -67,8 +67,7 @@
         border-radius:
         28px;
 
-        box-shadow:
-        0 10px 30px rgba(0,0,0,0.25);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
@@ -79,14 +78,14 @@
     .text-muted{
 
         color:
-        rgba(255,255,255,0.65) !important;
+        rgba(41,40,36,0.65) !important;
 
     }
 
     h1,h2,h3,h4,h5,h6{
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -97,13 +96,13 @@
     .custom-btn{
 
         background:
-        rgba(255,255,255,0.06);
+        rgba(41,40,36,0.06);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         color:
-        white;
+        #292824;
 
         border-radius:
         50px;
@@ -136,12 +135,12 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         color:
-        white;
+        #292824;
 
         transform:
         translateY(-2px);
@@ -155,10 +154,10 @@
     .filter-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -176,13 +175,13 @@
     .form-select{
 
         background:
-        rgba(255,255,255,0.05) !important;
+        rgba(41,40,36,0.05) !important;
 
         border:
-        1px solid rgba(255,255,255,0.08) !important;
+        1px solid rgba(41,40,36,0.08) !important;
 
         color:
-        white !important;
+        #292824 !important;
 
         border-radius:
         18px;
@@ -190,15 +189,14 @@
         padding:
         14px 18px;
 
-        box-shadow:
-        none !important;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
     .form-control::placeholder{
 
         color:
-        rgba(255,255,255,0.5);
+        rgba(41,40,36,0.5);
 
     }
 
@@ -206,20 +204,20 @@
     .form-select:focus{
 
         border-color:
-        #06b6d4 !important;
+        #a65f40 !important;
 
     }
 
     .input-group-text{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         color:
-        white;
+        #292824;
 
         border-radius:
         18px 0 0 18px;
@@ -233,10 +231,10 @@
     .stat-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -286,7 +284,7 @@
         1.8rem;
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -330,10 +328,10 @@
     .table-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -391,7 +389,7 @@
     .custom-table thead th{
 
         color:
-        white;
+        #292824;
 
         border:
         none;
@@ -416,7 +414,7 @@
     .custom-table tbody td{
 
         border-color:
-        rgba(255,255,255,0.06);
+        rgba(41,40,36,0.06);
 
         padding:
         20px 18px;
@@ -442,7 +440,7 @@
     .custom-table tbody tr:hover{
 
         background:
-        rgba(255,255,255,0.03);
+        rgba(41,40,36,0.03);
 
     }
 
@@ -507,7 +505,7 @@
         transform:
         translateY(-2px);
 
-        color:white;
+        color:#292824;
 
     }
 
@@ -516,11 +514,11 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #6d28d9
+            #a65f40,
+            #87472f
         );
 
-        color:white;
+        color:#292824;
 
     }
 
@@ -533,7 +531,7 @@
             #1d4ed8
         );
 
-        color:white;
+        color:#292824;
 
     }
 
@@ -546,7 +544,7 @@
             #15803d
         );
 
-        color:white;
+        color:#292824;
 
     }
 
@@ -559,7 +557,7 @@
             #d97706
         );
 
-        color:white;
+        color:#292824;
 
     }
 
@@ -588,7 +586,7 @@
         transition:
         0.3s ease;
 
-        color:white;
+        color:#292824;
 
         display:
         inline-flex;
@@ -606,7 +604,7 @@
         transform:
         translateY(-2px);
 
-        color:white;
+        color:#292824;
 
     }
 
@@ -1005,7 +1003,8 @@
                                 {% if app.aadhar_card %}
 
                                 <a
-                                    href="{{ app.aadhar_card.url }}"
+                                    href="{% url 'secure_provider_document' app.id 'aadhar_card' %}"
+                                    rel="noopener noreferrer"
                                     target="_blank"
                                     class="doc-btn doc-aadhar"
                                 >
@@ -1021,7 +1020,8 @@
                                 {% if app.cv %}
 
                                 <a
-                                    href="{{ app.cv.url }}"
+                                    href="{% url 'secure_provider_document' app.id 'cv' %}"
+                                    rel="noopener noreferrer"
                                     target="_blank"
                                     class="doc-btn doc-cv"
                                 >
@@ -1037,7 +1037,8 @@
                                 {% if app.passport_photo %}
 
                                 <a
-                                    href="{{ app.passport_photo.url }}"
+                                    href="{% url 'secure_provider_document' app.id 'passport_photo' %}"
+                                    rel="noopener noreferrer"
                                     target="_blank"
                                     class="doc-btn doc-photo"
                                 >
@@ -1053,7 +1054,8 @@
                                 {% if app.driving_license %}
 
                                 <a
-                                    href="{{ app.driving_license.url }}"
+                                    href="{% url 'secure_provider_document' app.id 'driving_license' %}"
+                                    rel="noopener noreferrer"
                                     target="_blank"
                                     class="doc-btn doc-license"
                                 >
@@ -1189,4 +1191,4 @@
 
 </div>
 
-{% endblock %}
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}

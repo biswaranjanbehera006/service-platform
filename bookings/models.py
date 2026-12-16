@@ -58,12 +58,9 @@ class Booking(models.Model):
     # =========================================
 
     service = models.ForeignKey(
-
-        Service,
-
-        on_delete=models.CASCADE,
-
-        related_name='service_bookings'
+    Service,
+    on_delete=models.PROTECT,
+    related_name='service_bookings'
     )
 
     # =========================================

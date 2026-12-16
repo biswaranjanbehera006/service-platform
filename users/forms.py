@@ -37,10 +37,15 @@ class RegisterForm(UserCreationForm):
 
     # 🔥 SERVICES (FOR PROVIDER)
     services = forms.ModelMultipleChoiceField(
-        queryset=Service.objects.all(),
-        required=False,
-        widget=forms.CheckboxSelectMultiple
-    )
+    queryset=Service.objects.filter(
+        is_active=True
+    ).order_by('name'),
+    required=False,
+    widget=forms.SelectMultiple(attrs={
+        'id': 'services',
+        'class': 'service-hidden-select'
+    })
+)
 
     # 🔥 DOCUMENTS
     aadhar_card = forms.ImageField(required=False)
@@ -227,10 +232,16 @@ class RegisterForm(UserCreationForm):
                     "Driving license is required."
                 )
 
-            if not cleaned_data.get('services'):
+            services = cleaned_data.get('services')
 
+            if not services:
                 raise forms.ValidationError(
                     "Select at least one service."
+                )
+
+            if len(services) > 3:
+                raise forms.ValidationError(
+                    "You can select a maximum of 3 services."
                 )
 
         return cleaned_data

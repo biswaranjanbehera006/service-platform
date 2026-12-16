@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'admin_panel/layout.html' %}
 
-{% block content %}
+{% block admin_content %}
 
 <style>
 
@@ -13,16 +13,16 @@
         background:
         linear-gradient(
             135deg,
-            #020617,
-            #0f172a,
-            #111827
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
         );
 
         min-height:
         100vh;
 
         color:
-        white;
+        #292824;
 
         overflow-x:
         hidden;
@@ -47,10 +47,10 @@
     .glass-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         backdrop-filter:
         blur(18px);
@@ -61,8 +61,7 @@
         border-radius:
         28px;
 
-        box-shadow:
-        0 10px 30px rgba(0,0,0,0.25);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
@@ -73,14 +72,14 @@
     .text-muted{
 
         color:
-        rgba(255,255,255,0.65) !important;
+        rgba(41,40,36,0.65) !important;
 
     }
 
     h1,h2,h3,h4,h5,h6{
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -91,13 +90,13 @@
     .custom-btn{
 
         background:
-        rgba(255,255,255,0.06);
+        rgba(41,40,36,0.06);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         color:
-        white;
+        #292824;
 
         border-radius:
         50px;
@@ -130,12 +129,12 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         color:
-        white;
+        #292824;
 
         transform:
         translateY(-2px);
@@ -149,10 +148,10 @@
     .search-box{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         50px;
@@ -174,10 +173,9 @@
         none !important;
 
         color:
-        white !important;
+        #292824 !important;
 
-        box-shadow:
-        none !important;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
         padding:
         12px 16px;
@@ -187,7 +185,7 @@
     .search-box input::placeholder{
 
         color:
-        rgba(255,255,255,0.45);
+        rgba(41,40,36,0.45);
 
     }
 
@@ -200,7 +198,7 @@
         none;
 
         color:
-        white;
+        #292824;
 
         padding-left:
         18px;
@@ -215,12 +213,12 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         color:
-        white;
+        #292824;
 
         padding:
         0 24px;
@@ -237,10 +235,10 @@
     .stat-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -290,7 +288,7 @@
         1.8rem;
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -334,10 +332,10 @@
     .table-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -398,7 +396,7 @@
         transparent !important;
 
         color:
-        white !important;
+        #292824 !important;
 
         border:
         none !important;
@@ -430,7 +428,7 @@
     .custom-table tbody td{
 
         border-color:
-        rgba(255,255,255,0.06);
+        rgba(41,40,36,0.06);
 
         padding:
         20px 18px;
@@ -442,7 +440,7 @@
         transparent !important;
 
         color:
-        rgba(255,255,255,0.88);
+        rgba(41,40,36,0.88);
 
     }
 
@@ -456,7 +454,7 @@
     .custom-table tbody tr:hover{
 
         background:
-        rgba(255,255,255,0.04);
+        rgba(41,40,36,0.04);
 
     }
 
@@ -496,7 +494,7 @@
         10px 18px;
 
         color:
-        white;
+        #292824;
 
         font-size:
         0.88rem;
@@ -527,7 +525,7 @@
         translateY(-2px);
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -536,7 +534,7 @@
         background:
         linear-gradient(
             135deg,
-            #06b6d4,
+            #a65f40,
             #0e7490
         );
 
@@ -1072,4 +1070,4 @@
 
 </div>
 
-{% endblock %}
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}

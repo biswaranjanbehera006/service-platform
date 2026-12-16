@@ -67,20 +67,24 @@ class ProviderApplication(models.Model):
     # 📄 DOCUMENTS (CLOUDINARY)
     # =========================================
     aadhar_card = CloudinaryField(
-        'aadhar_card'
+        'aadhar_card',
+        type='authenticated'
     )
 
     passport_photo = CloudinaryField(
-        'passport_photo'
+        'passport_photo',
+        type='authenticated'
     )
 
     cv = CloudinaryField(
         'cv',
-        resource_type='raw'
+        resource_type='raw',
+        type='authenticated'
     )
 
     driving_license = CloudinaryField(
-        'driving_license'
+        'driving_license',
+        type='authenticated'
     )
 
     # =========================================

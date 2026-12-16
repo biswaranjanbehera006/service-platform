@@ -90,12 +90,11 @@ def home(request):
 
 
 
-from .models import Service
 
 
 def services_page(request):
 
-    services = Service.objects.all()
+    services = Service.objects.filter(is_active=True)
 
     categories = Category.objects.all()
 

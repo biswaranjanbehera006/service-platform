@@ -1,7 +1,9 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.db.models import Count
+from django.views.decorators.http import require_POST
+from django.db.models import Sum
+from bookings.views import update_booking_status
 
 from bookings.models import Booking
 from providers.models import Provider, ProviderApplication
@@ -66,7 +68,7 @@ def provider_dashboard(request):
     # 📦 BOOKINGS
     # =========================================
     bookings = Booking.objects.filter(
-        provider=provider
+        provider=provider, is_paid=True, payment_status="success"
     ).order_by('-created_at')
 
     # =========================================
@@ -93,7 +95,7 @@ def provider_dashboard(request):
     total_earnings = bookings.filter(
         status='completed',
         payment_status='success'
-    ).count() * 500
+    ).aggregate(total=Sum("amount"))["total"] or 0
 
     recent_bookings = bookings[:5]
 
@@ -131,195 +133,36 @@ def provider_dashboard(request):
 # ✅ ACCEPT BOOKING
 # =========================================
 @login_required
+@require_POST
 def accept_booking(request, id):
-
-    # 🔒 ONLY PROVIDER
     if request.user.role != 'provider':
-
-        messages.error(
-            request,
-            "Access denied."
-        )
-
+        messages.error(request, "Access denied.")
         return redirect('home')
-
-    # 🔥 GET PROVIDER
-    provider = get_provider(request.user)
-
-    # 🔥 GET BOOKING
-    booking = get_object_or_404(
-
-        Booking,
-
-        id=id,
-
-        provider=provider
-    )
-
-    # ❌ ALREADY PROCESSED
-    if booking.status != 'pending':
-
-        messages.warning(
-
-            request,
-
-            "This booking is already processed."
-        )
-
-        return redirect(
-            'provider_dashboard'
-        )
-
-    # ✅ ACCEPT
-    booking.status = 'accepted'
-
-    booking.save()
-
-    # 🔥 PROVIDER BUSY
-    provider.is_available = False
-
-    provider.save()
-
-    messages.success(
-
-        request,
-
-        "Booking accepted successfully!"
-    )
-
-    return redirect(
-        'provider_dashboard'
-    )
+    return update_booking_status(request, id, 'accepted')
 
 
 # =========================================
 # ❌ REJECT BOOKING
 # =========================================
 @login_required
+@require_POST
 def reject_booking(request, id):
-
-    # 🔒 ONLY PROVIDER
     if request.user.role != 'provider':
-
-        messages.error(
-            request,
-            "Access denied."
-        )
-
+        messages.error(request, "Access denied.")
         return redirect('home')
-
-    # 🔥 GET PROVIDER
-    provider = get_provider(request.user)
-
-    # 🔥 GET BOOKING
-    booking = get_object_or_404(
-
-        Booking,
-
-        id=id,
-
-        provider=provider
-    )
-
-    # ❌ ALREADY PROCESSED
-    if booking.status != 'pending':
-
-        messages.warning(
-
-            request,
-
-            "This booking is already processed."
-        )
-
-        return redirect(
-            'provider_dashboard'
-        )
-
-    # ❌ REJECT
-    booking.status = 'rejected'
-
-    booking.save()
-
-    # 🔥 AVAILABLE AGAIN
-    provider.is_available = True
-
-    provider.save()
-
-    messages.error(
-
-        request,
-
-        "Booking rejected."
-    )
-
-    return redirect(
-        'provider_dashboard'
-    )
+    return update_booking_status(request, id, 'rejected')
 
 
 # =========================================
 # ✅ COMPLETE BOOKING
 # =========================================
 @login_required
+@require_POST
 def complete_booking(request, id):
-
-    # 🔒 ONLY PROVIDER
     if request.user.role != 'provider':
-
-        messages.error(
-            request,
-            "Access denied."
-        )
-
+        messages.error(request, "Access denied.")
         return redirect('home')
-
-    # 🔥 GET PROVIDER
-    provider = get_provider(request.user)
-
-    # 🔥 GET BOOKING
-    booking = get_object_or_404(
-
-        Booking,
-
-        id=id,
-
-        provider=provider
-    )
-
-    # ❌ ONLY ACCEPTED
-    if booking.status != 'accepted':
-
-        messages.warning(
-
-            request,
-
-            "Only accepted bookings can be completed."
-        )
-
-        return redirect(
-            'provider_dashboard'
-        )
-
-    # ✅ COMPLETE
-    booking.status = 'completed'
-
-    booking.save()
-
-    # 🔥 AVAILABLE AGAIN
-    provider.is_available = True
-
-    provider.save()
-
-    messages.success(
-
-        request,
-
-        "Booking marked as completed!"
-    )
-
-    return redirect(
-        'provider_dashboard'
-    )
+    return update_booking_status(request, id, 'completed')
 
 
 # =========================================

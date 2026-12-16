@@ -1,16 +1,27 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
 
 # Virtual Environment
 venv/
 env/
+.venv/
 
 # Database
-db.sqlite3
+*.sqlite3
+*.sqlite3.bak
+
+# Database Backups
+data.json
+services_backup.json
+*.sql
+*.dump
 
 # Environment Variables
 .env
+.env.*
+!.env.example
 
 # Static Files
 staticfiles/
@@ -21,8 +32,32 @@ media/
 # VS Code
 .vscode/
 
-# Mac Files
+# Operating System Files
 .DS_Store
+Thumbs.db
 
 # Logs
 *.log
+
+# Testing and Temporary Files
+.pytest_cache/
+.coverage
+htmlcov/
+test_output.txt
+run_tests_output.txt
+*.tmp
+
+# Python Build Files
+build/
+dist/
+*.egg-info/
+
+# Code Cleanup and Development Cache
+*.bak
+.ruff_cache/
+ServiceHub-Cleanup-Backup/
+
+# Temporary Development Reviews
+*_review.txt
+*_upgrade.txt
+*_updated.txt

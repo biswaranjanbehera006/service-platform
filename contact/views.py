@@ -3,9 +3,12 @@ from django.contrib import messages
 from django.conf import settings
 
 import sib_api_v3_sdk
-from sib_api_v3_sdk.rest import ApiException
 
 from .models import Contact
+from django.forms import modelform_factory
+from django.utils.html import escape
+
+ContactForm = modelform_factory(Contact, fields=("name", "email", "subject", "message"))
 
 
 # =====================================================
@@ -18,36 +21,14 @@ def contact_page(request):
     # =========================================
     if request.method == 'POST':
 
-        print("✅ CONTACT VIEW CALLED")
-
-        # =========================================
-        # GET FORM DATA
-        # =========================================
-        name = request.POST.get('name')
-
-        email = request.POST.get('email')
-
-        subject = request.POST.get('subject')
-
-        message = request.POST.get('message')
-
-        print(name, email, subject)
-
-        # =========================================
-        # SAVE TO DATABASE
-        # =========================================
-        Contact.objects.create(
-
-            name=name,
-
-            email=email,
-
-            subject=subject,
-
-            message=message
-        )
-
-        print("✅ MESSAGE SAVED TO DATABASE")
+        form = ContactForm(request.POST)
+        if not form.is_valid():
+            for errors in form.errors.values():
+                for error in errors:
+                    messages.error(request, error)
+            return render(request, 'services/contact.html', {'form': form})
+        contact = form.save()
+        name, email, subject, message = (contact.name, contact.email, contact.subject, contact.message)
 
         # =========================================
         # SEND EMAIL USING BREVO API
@@ -67,15 +48,15 @@ def contact_page(request):
             html_content = f"""
             <h2>New Contact Message</h2>
 
-            <p><strong>Name:</strong> {name}</p>
+            <p><strong>Name:</strong> {escape(name)}</p>
 
-            <p><strong>Email:</strong> {email}</p>
+            <p><strong>Email:</strong> {escape(email)}</p>
 
-            <p><strong>Subject:</strong> {subject}</p>
+            <p><strong>Subject:</strong> {escape(subject)}</p>
 
             <p><strong>Message:</strong></p>
 
-            <p>{message}</p>
+            <p>{escape(message)}</p>
 
             <hr>
 

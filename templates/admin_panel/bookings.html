@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'admin_panel/layout.html' %}
 
-{% block content %}
+{% block admin_content %}
 
 <link
     rel="stylesheet"
@@ -18,9 +18,9 @@
         background:
         linear-gradient(
             135deg,
-            #020617,
-            #0f172a,
-            #111827
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
         );
 
         min-height:
@@ -45,14 +45,14 @@
     .text-muted{
 
         color:
-        rgba(255,255,255,0.65) !important;
+        rgba(41,40,36,0.65) !important;
 
     }
 
     h1,h2,h3,h4,h5,h6{
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -63,13 +63,13 @@
     .custom-btn{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         color:
-        white;
+        #292824;
 
         border-radius:
         50px;
@@ -105,12 +105,12 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         color:
-        white;
+        #292824;
 
         transform:
         translateY(-2px);
@@ -124,10 +124,10 @@
     .filter-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -144,10 +144,10 @@
     .search-group{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         20px;
@@ -172,7 +172,7 @@
         none !important;
 
         color:
-        white !important;
+        #292824 !important;
 
         padding:
         0 24px;
@@ -191,7 +191,7 @@
         none !important;
 
         color:
-        white !important;
+        #292824 !important;
 
         font-size:
         1rem;
@@ -199,8 +199,7 @@
         font-weight:
         500;
 
-        box-shadow:
-        none !important;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
         padding:
         18px;
@@ -210,7 +209,7 @@
     .search-input::placeholder{
 
         color:
-        rgba(255,255,255,0.5);
+        rgba(41,40,36,0.5);
 
     }
 
@@ -219,13 +218,12 @@
     .search-input:-webkit-autofill:focus{
 
         -webkit-text-fill-color:
-        white !important;
+        #292824 !important;
 
         transition:
         background-color 9999s ease-in-out 0s;
 
-        box-shadow:
-        0 0 0px 1000px transparent inset !important;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
@@ -236,13 +234,13 @@
     .form-select{
 
         background:
-        rgba(255,255,255,0.05) !important;
+        rgba(41,40,36,0.05) !important;
 
         border:
-        1px solid rgba(255,255,255,0.08) !important;
+        1px solid rgba(41,40,36,0.08) !important;
 
         color:
-        white !important;
+        #292824 !important;
 
         border-radius:
         18px;
@@ -253,25 +251,24 @@
         height:
         72px;
 
-        box-shadow:
-        none !important;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
     .form-select option{
 
         background:
-        #0f172a;
+        #f8f5ef;
 
         color:
-        white;
+        #292824;
 
     }
 
     .form-select:focus{
 
         border-color:
-        #06b6d4 !important;
+        #a65f40 !important;
 
     }
 
@@ -282,10 +279,10 @@
     .stat-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -332,7 +329,7 @@
         center;
 
         color:
-        white;
+        #292824;
 
         font-size:
         1.8rem;
@@ -344,8 +341,8 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #6d28d9
+            #a65f40,
+            #87472f
         );
 
     }
@@ -390,10 +387,10 @@
     .glass-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -437,7 +434,7 @@
     .custom-table thead th{
 
         color:
-        white;
+        #292824;
 
         border:
         none;
@@ -465,7 +462,7 @@
     .custom-table tbody tr{
 
         background:
-        rgba(255,255,255,0.02);
+        rgba(41,40,36,0.02);
 
         transition:
         0.3s ease;
@@ -475,7 +472,7 @@
     .custom-table tbody tr:hover{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
     }
 
@@ -485,13 +482,13 @@
         22px 18px;
 
         border-color:
-        rgba(255,255,255,0.06);
+        rgba(41,40,36,0.06);
 
         background:
         transparent !important;
 
         color:
-        rgba(255,255,255,0.92);
+        rgba(41,40,36,0.92);
 
         vertical-align:
         middle;
@@ -517,7 +514,7 @@
         600;
 
         color:
-        white;
+        #292824;
 
         display:
         inline-block;
@@ -565,7 +562,7 @@
         background:
         linear-gradient(
             135deg,
-            #06b6d4,
+            #a65f40,
             #0891b2
         );
 
@@ -577,7 +574,7 @@
         linear-gradient(
             135deg,
             #1e293b,
-            #0f172a
+            #f8f5ef
         );
 
     }
@@ -625,7 +622,7 @@
         <!-- LEFT -->
         <div>
 
-            <span class="badge-pill badge-dark mb-3">
+            <span class="badge-pill badge-dark mb-3" style="background:#EAE2D6 !important; color:#292824 !important;">
 
                 Admin Booking Management
 
@@ -671,7 +668,7 @@
             <div class="row g-3 align-items-center">
 
                 <!-- SEARCH -->
-                <div class="col-lg-5">
+                <div class="col-lg-3">
 
                     <div class="input-group search-group">
 
@@ -684,7 +681,7 @@
                         <input
                             type="text"
                             name="q"
-                            value="{{ query }}"
+                            value="{{ query|default_if_none:'' }}"
                             class="form-control search-input"
                             placeholder="Search user or service..."
                             autocomplete="off"
@@ -708,31 +705,31 @@
 
                         </option>
 
-                        <option value="pending">
+                        <option value="pending" {% if status == 'pending' %}selected{% endif %}>
 
                             Pending
 
                         </option>
 
-                        <option value="accepted">
+                        <option value="accepted" {% if status == 'accepted' %}selected{% endif %}>
 
                             Accepted
 
                         </option>
 
-                        <option value="completed">
+                        <option value="completed" {% if status == 'completed' %}selected{% endif %}>
 
                             Completed
 
                         </option>
 
-                        <option value="cancelled">
+                        <option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>
 
                             Cancelled
 
                         </option>
 
-                        <option value="rejected">
+                        <option value="rejected" {% if status == 'rejected' %}selected{% endif %}>
 
                             Rejected
 
@@ -742,8 +739,16 @@
 
                 </div>
 
+                <div class="col-lg-3">
+                    <select name="payment" class="form-select" aria-label="Payment status">
+                        <option value="">All Payments</option>
+                        <option value="success" {% if payment == 'success' %}selected{% endif %}>Confirmed</option>
+                        <option value="pending" {% if payment == 'pending' %}selected{% endif %}>Pending</option>
+                        <option value="failed" {% if payment == 'failed' %}selected{% endif %}>Failed</option>
+                    </select>
+                </div>
                 <!-- BUTTON -->
-                <div class="col-lg-4">
+                <div class="col-lg-3">
 
                     <div class="d-flex gap-2">
 
@@ -897,13 +902,13 @@
 
                         <small class="text-muted fw-semibold">
 
-                            Revenue
+                            {% if test_mode %}Test Revenue{% else %}Recorded Payments{% endif %}
 
                         </small>
 
                         <h2 class="fw-bold mt-2 text-info">
 
-                            ₹{{ total_revenue }}
+                            &#8377;{{ total_revenue|floatformat:2 }}
 
                         </h2>
 
@@ -941,13 +946,13 @@
 
                     <small class="text-muted">
 
-                        Complete booking overview
+                        Filtered booking overview &middot; totals reflect current filters
 
                     </small>
 
                 </div>
 
-                <span class="badge-pill badge-dark">
+                <span class="badge-pill badge-dark" style="background:#B76E50 !important; color:#292824 !important;">
 
                     {{ bookings|length }} Records
 
@@ -1046,7 +1051,7 @@
 
                             <span class="fw-bold text-info">
 
-                                ₹{{ booking.amount }}
+                                &#8377;{{ booking.amount }}
 
                             </span>
 
@@ -1089,7 +1094,7 @@
 
                             {% else %}
 
-                                <span class="badge-pill badge-dark">
+                                <span class="badge-pill badge-dark" style="background:#B76E50 !important; color:#292824 !important;">
 
                                     Rejected
 
@@ -1102,11 +1107,11 @@
                         <!-- PAYMENT -->
                         <td>
 
-                            {% if booking.payment_status == 'success' %}
+                            {% if booking.payment_status == 'success' and booking.is_paid %}
 
                                 <span class="badge-pill badge-success">
 
-                                    Paid
+                                    {% if test_mode %}Test Paid{% else %}Paid{% endif %}
 
                                 </span>
 
@@ -1194,4 +1199,4 @@
 
 </div>
 
-{% endblock %}
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}

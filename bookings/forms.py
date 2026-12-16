@@ -2,7 +2,8 @@ from django import forms
 
 from .models import Booking
 
-from datetime import date
+from datetime import datetime, timedelta
+from django.utils import timezone
 
 
 class BookingForm(forms.ModelForm):
@@ -35,7 +36,7 @@ class BookingForm(forms.ModelForm):
             }),
 
             # 📅 DATE
-            'date': forms.DateInput(attrs={
+            'date': forms.DateInput(format='%Y-%m-%d', attrs={
 
                 'class': 'form-control',
 
@@ -44,7 +45,7 @@ class BookingForm(forms.ModelForm):
             }),
 
             # ⏰ TIME
-            'time': forms.TimeInput(attrs={
+            'time': forms.TimeInput(format='%H:%M', attrs={
 
                 'class': 'form-control',
 
@@ -81,7 +82,7 @@ class BookingForm(forms.ModelForm):
 
         booking_date = self.cleaned_data.get('date')
 
-        if booking_date < date.today():
+        if booking_date < timezone.localdate():
 
             raise forms.ValidationError(
 
@@ -124,3 +125,16 @@ class BookingForm(forms.ModelForm):
             )
 
         return address
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['service'].queryset = self.fields['service'].queryset.filter(is_active=True)
+
+    def clean(self):
+        cleaned = super().clean()
+        day, time = cleaned.get('date'), cleaned.get('time')
+        if day and time:
+            scheduled = timezone.make_aware(datetime.combine(day, time), timezone.get_current_timezone())
+            if scheduled < timezone.now() + timedelta(hours=1):
+                self.add_error('time', 'Choose a time at least one hour from now.')
+        return cleaned

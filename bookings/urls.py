@@ -8,6 +8,7 @@ from .views import (
     # PAYMENT
     payment_page,
     payment_success,
+    verify_payment,
     payment_failed,
 
     # STATUS
@@ -19,6 +20,7 @@ from .views import (
 
 
 urlpatterns = [
+    path('payment/verify/<int:booking_id>/', verify_payment, name='verify_payment'),
 
     # =========================================
     # 📦 CREATE BOOKING

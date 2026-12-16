@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'admin_panel/layout.html' %}
 
-{% block content %}
+{% block admin_content %}
 
 <link
     rel="stylesheet"
@@ -18,9 +18,9 @@
         background:
         linear-gradient(
             135deg,
-            #020617,
-            #0f172a,
-            #111827
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
         );
 
         min-height:
@@ -45,14 +45,14 @@
     h1,h2,h3,h4,h5,h6{
 
         color:
-        white;
+        #292824;
 
     }
 
     .text-muted{
 
         color:
-        rgba(255,255,255,0.65) !important;
+        rgba(41,40,36,0.65) !important;
 
     }
 
@@ -63,13 +63,13 @@
     .custom-btn{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         color:
-        white;
+        #292824;
 
         border-radius:
         50px;
@@ -105,12 +105,12 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         color:
-        white;
+        #292824;
 
         transform:
         translateY(-2px);
@@ -124,10 +124,10 @@
     .glass-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -138,8 +138,7 @@
         backdrop-filter:
         blur(16px);
 
-        box-shadow:
-        0 10px 30px rgba(0,0,0,0.25);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
@@ -157,7 +156,7 @@
         );
 
         border-bottom:
-        1px solid rgba(255,255,255,0.06);
+        1px solid rgba(41,40,36,0.06);
 
     }
 
@@ -168,7 +167,7 @@
     .form-label{
 
         color:
-        white;
+        #292824;
 
         font-weight:
         600;
@@ -186,13 +185,13 @@
         100%;
 
         background:
-        rgba(255,255,255,0.05) !important;
+        rgba(41,40,36,0.05) !important;
 
         border:
-        1px solid rgba(255,255,255,0.08) !important;
+        1px solid rgba(41,40,36,0.08) !important;
 
         color:
-        white !important;
+        #292824 !important;
 
         border-radius:
         18px !important;
@@ -200,8 +199,7 @@
         padding:
         16px 18px !important;
 
-        box-shadow:
-        none !important;
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
         transition:
         0.3s ease;
@@ -223,7 +221,7 @@
     select:focus{
 
         border-color:
-        #06b6d4 !important;
+        #a65f40 !important;
 
     }
 
@@ -231,17 +229,17 @@
     textarea::placeholder{
 
         color:
-        rgba(255,255,255,0.45);
+        rgba(41,40,36,0.45);
 
     }
 
     select option{
 
         background:
-        #0f172a;
+        #f8f5ef;
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -252,10 +250,10 @@
     .upload-box{
 
         background:
-        rgba(255,255,255,0.04);
+        rgba(41,40,36,0.04);
 
         border:
-        2px dashed rgba(255,255,255,0.10);
+        2px dashed rgba(41,40,36,0.10);
 
         border-radius:
         24px;
@@ -271,7 +269,7 @@
     .upload-box:hover{
 
         border-color:
-        #06b6d4;
+        #a65f40;
 
         background:
         rgba(6,182,212,0.05);
@@ -290,7 +288,7 @@
         0 !important;
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -319,13 +317,13 @@
         700;
 
         color:
-        white;
+        #292824;
 
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         transition:
@@ -338,8 +336,7 @@
         transform:
         translateY(-2px);
 
-        box-shadow:
-        0 10px 25px rgba(6,182,212,0.25);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
@@ -350,10 +347,10 @@
     .side-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         28px;
@@ -380,8 +377,8 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         display:
@@ -394,7 +391,7 @@
         center;
 
         color:
-        white;
+        #292824;
 
         font-size:
         2.5rem;
@@ -402,8 +399,7 @@
         margin:
         auto;
 
-        box-shadow:
-        0 10px 25px rgba(124,58,237,0.30);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
@@ -445,7 +441,7 @@
         center;
 
         color:
-        white;
+        #292824;
 
         font-size:
         1rem;
@@ -505,12 +501,12 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         color:
-        white;
+        #292824;
 
         padding:
         10px 18px;
@@ -529,6 +525,8 @@
 
     }
 
+input[type="checkbox"].form-check-input { width:1.2em; height:1.2em; padding:0 !important; border-radius:4px !important; }
+    input[type="checkbox"].form-check-input:checked { background-color:#a65f40 !important; }
 </style>
 
 <div class="container-fluid py-4 px-lg-4 px-3 admin-wrapper">
@@ -563,7 +561,7 @@
         <div>
 
             <a
-                href="/admin-panel/services/"
+                href="{% url 'manage_services' %}{% if request.GET.from == 'categories' %}?from=categories{% endif %}"
                 class="custom-btn"
             >
 
@@ -612,6 +610,7 @@
                     >
 
                         {% csrf_token %}
+                        {% if form.errors %}<div class="alert alert-danger" role="alert">{{ form.errors }}</div>{% endif %}
 
                         <!-- CATEGORY -->
                         <div class="mb-4">
@@ -688,6 +687,10 @@
 
                         </div>
 
+                        <div class="form-check mb-4">
+                            {{ form.is_active }}
+                            <label class="form-check-label text-white" for="{{ form.is_active.id_for_label }}">Active service</label>
+                        </div>
                         <!-- BUTTON -->
                         <button
                             type="submit"
@@ -851,4 +854,4 @@
 
 </div>
 
-{% endblock %}
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}

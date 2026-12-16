@@ -1,15 +1,24 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.db.models import Q
+from django.db.models import Q, Count, Sum
+from django.db.models.functions import TruncDate
+from django.conf import settings
+from decimal import Decimal
+from django.db import transaction
+from django.db.models.deletion import ProtectedError
 from django.utils import timezone
 from datetime import timedelta
+from django.http import Http404, HttpResponseForbidden
+from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.cache import never_cache
+import cloudinary.utils
 
 from users.models import User
 from providers.models import Provider, ProviderApplication
 from bookings.models import Booking
-from services.models import Service
-from services.forms import ServiceForm
+from services.models import Category, Service
+from services.forms import CategoryForm, ServiceForm
 from contact.models import Contact
 
 
@@ -18,7 +27,7 @@ from contact.models import Contact
 # =====================================================
 def is_admin(user):
 
-    return user.is_authenticated and (
+    return user.is_authenticated and user.is_active and (
 
         user.is_superuser or
 
@@ -41,7 +50,7 @@ def not_authorized(request):
             'message': "Access Denied 🚫",
 
             'reason': "You do not have admin privileges."
-        }
+        }, status=403
     )
 
 
@@ -91,32 +100,20 @@ def admin_dashboard(request):
         payment_status='success'
     ).count()
 
-    total_revenue = successful_payments * 500
+    total_revenue = Booking.objects.filter(is_paid=True, payment_status='success').aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
+    successful_payments = Booking.objects.filter(is_paid=True, payment_status='success').count()
 
     # =========================================
     # WEEKLY ANALYTICS
     # =========================================
-    today = timezone.now().date()
-
-    labels = []
-
-    booking_data = []
-
-    for i in range(6, -1, -1):
-
-        day = today - timedelta(days=i)
-
-        count = Booking.objects.filter(
-            created_at__date=day
-        ).count()
-
-        labels.append(
-            day.strftime('%a')
-        )
-
-        booking_data.append(
-            count
-        )
+    today = timezone.localdate()
+    start = today - timedelta(days=6)
+    daily = dict(Booking.objects.filter(created_at__date__range=(start, today))
+                 .annotate(day=TruncDate('created_at')).values('day')
+                 .annotate(total=Count('pk')).values_list('day', 'total'))
+    days = [start + timedelta(days=i) for i in range(7)]
+    labels = [day.strftime('%d %b') for day in days]
+    booking_data = [daily.get(day, 0) for day in days]
 
     # =========================================
     # RECENT BOOKINGS
@@ -139,6 +136,15 @@ def admin_dashboard(request):
     # =========================================
     # CONTEXT
     # =========================================
+    recent_activity = [
+        {'title': 'Booking #' + str(b.pk), 'detail': b.service.name + ' — ' + b.get_status_display(), 'time': b.created_at, 'icon': 'bi-calendar-check-fill', 'color': 'bg-green'}
+        for b in recent_bookings
+    ] + [
+        {'title': 'Contact message', 'detail': c.subject, 'time': c.created_at, 'icon': 'bi-envelope-fill', 'color': 'bg-red'}
+        for c in recent_contacts
+    ]
+    recent_activity.sort(key=lambda item: item['time'], reverse=True)
+
     context = {
 
         # COUNTS
@@ -158,6 +164,11 @@ def admin_dashboard(request):
         'active_providers': active_providers,
 
         'total_revenue': total_revenue,
+        'test_mode': getattr(settings, 'RAZORPAY_KEY_ID', '').startswith('rzp_test_'),
+        'successful_payments': successful_payments,
+        'total_categories': Category.objects.count(),
+        'total_services': Service.objects.count(),
+        'recent_activity': recent_activity[:5],
 
         # CHART
         'chart_labels': labels,
@@ -197,7 +208,7 @@ def user_contacts(request):
     # =========================================
     # SEARCH
     # =========================================
-    query = request.GET.get('q')
+    query = request.GET.get('q', '').strip()
 
     if query:
 
@@ -213,7 +224,7 @@ def user_contacts(request):
     # =========================================
     # DATE FILTER
     # =========================================
-    date = request.GET.get('date')
+    date = request.GET.get('date', '')
 
     if date:
 
@@ -258,7 +269,7 @@ def provider_requests(request):
     )
 
     # SEARCH
-    search_query = request.GET.get('q')
+    search_query = request.GET.get('q', '').strip()
 
     if search_query:
 
@@ -289,7 +300,13 @@ def provider_requests(request):
 
             'search_query': search_query,
 
-            'status': status
+            'status': status,
+            'pending_count': ProviderApplication.objects.filter(
+                status='pending'
+            ).count(),
+            'approved_count': ProviderApplication.objects.filter(
+                status='approved'
+            ).count()
         }
     )
 
@@ -427,7 +444,11 @@ def manage_users(request):
         'admin_panel/users.html',
 
         {
-            'users': users
+            'users': users,
+            'active_users': users.filter(is_active=True).count(),
+            'blocked_users': users.filter(is_active=False).count(),
+            'admin_users': users.filter(role='admin').count(),
+            'query': query or ''
         }
     )
 
@@ -554,7 +575,13 @@ def manage_providers(request):
         'admin_panel/providers.html',
 
         {
-            'providers': providers
+            'providers': providers,
+            'active_providers': Provider.objects.filter(
+                user__is_active=True
+            ).count(),
+            'blocked_providers': Provider.objects.filter(
+                user__is_active=False
+            ).count()
         }
     )
 
@@ -665,151 +692,97 @@ def provider_reviews(request, id):
 
 
 # =====================================================
-# 🛠 MANAGE SERVICES
+# SERVICE MANAGEMENT
 # =====================================================
+def redirect_to_services(request):
+    from django.urls import reverse
+
+    url = reverse('manage_services')
+
+    if request.GET.get('from') == 'categories':
+        url += '?from=categories'
+
+    return redirect(url)
+
+
 @login_required
+@require_GET
 def manage_services(request):
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+    all_services = Service.objects.all()
+    services = all_services.select_related('category').annotate(provider_count=Count('providers')).order_by('name', 'pk')
+    query = request.GET.get('q', '').strip()
+    category = request.GET.get('category', '')
+    status = request.GET.get('status', '')
+    if query:
+        services = services.filter(Q(name__icontains=query) | Q(description__icontains=query))
+    if category.isdecimal() and len(category) <= 10:
+        services = services.filter(category_id=int(category))
+    if status in ('active', 'inactive'):
+        services = services.filter(is_active=(status == 'active'))
+    return render(request, 'admin_panel/services.html', {
+        'services': services, 'categories': Category.objects.order_by('name'),
+        'query': query, 'selected_category': category, 'selected_status': status,
+        'total_services': all_services.count(),
+        'active_services': all_services.filter(is_active=True).count(),
+        'total_providers': Provider.objects.count(),
+    })
 
-    if not is_admin(request.user):
 
-        return not_authorized(request)
-
-    services = Service.objects.all()
-
-    return render(
-
-        request,
-
-        'admin_panel/services.html',
-
-        {
-            'services': services
-        }
-    )
-
-
-# =====================================================
-# ➕ ADD SERVICE
-# =====================================================
 @login_required
 def add_service(request):
-
-    if not is_admin(request.user):
-
-        return not_authorized(request)
-
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
     if request.method == 'POST':
-
-        form = ServiceForm(
-
-            request.POST,
-
-            request.FILES
-        )
-
+        form = ServiceForm(request.POST, request.FILES)
         if form.is_valid():
-
             form.save()
-
-            messages.success(
-
-                request,
-
-                "✅ Service added successfully!"
-            )
-
-            return redirect(
-                'manage_services'
-            )
-
-        else:
-
-            messages.error(
-
-                request,
-
-                "⚠️ Please fix the errors below."
-            )
-
+            messages.success(request, 'Service added successfully.')
+            return redirect_to_services(request)
+    elif request.method == 'GET':
+        form = ServiceForm(initial={'is_active': True})
     else:
-
-        form = ServiceForm()
-
-    return render(
-
-        request,
-
-        'admin_panel/add_service.html',
-
-        {
-            'form': form
-        }
-    )
-
-# =====================================================
-# Edit Service
-# =====================================================
-def edit_service(request, id):
-
-    service = Service.objects.get(id=id)
-
-    if request.method == "POST":
-
-        service.name = request.POST.get("name")
-
-        service.description = request.POST.get("description")
-
-        # IMAGE UPDATE
-        if request.FILES.get("image"):
-
-            service.image = request.FILES.get("image")
-
-        service.save()
-
-        messages.success(
-            request,
-            "Service updated successfully"
-        )
-
-        return redirect("manage_services")
-
-    return redirect("manage_services")
+        from django.http import HttpResponseNotAllowed
+        return HttpResponseNotAllowed(['GET', 'POST'])
+    return render(request, 'admin_panel/add_service.html', {'form': form})
 
 
-
-# =====================================================
-# ❌ DELETE SERVICE
-# =====================================================
 @login_required
+@require_POST
+def edit_service(request, id):
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+    service = get_object_or_404(Service, id=id)
+    form = ServiceForm(request.POST, request.FILES, instance=service)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Service updated successfully.')
+    else:
+        for field, errors in form.errors.items():
+            for error in errors:
+                messages.error(request, f'{field}: {error}')
+    return redirect_to_services(request)
+
+
+@login_required
+@require_POST
 def delete_service(request, id):
-
-    if not is_admin(request.user):
-
-        return not_authorized(request)
-
-    service = get_object_or_404(
-
-        Service,
-
-        id=id
-    )
-
-    service.delete()
-
-    messages.error(
-
-        request,
-
-        "Service deleted ❌"
-    )
-
-    return redirect(
-        'manage_services'
-    )
-
-
-
-
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+    try:
+        with transaction.atomic():
+            service = get_object_or_404(Service.objects.select_for_update(), id=id)
+            if (service.service_bookings.exists() or service.providers.exists()
+                    or service.applications.exists()):
+                messages.error(request, 'Service is in use. Deactivate it instead.')
+                return redirect_to_services(request)
+            service.delete()
+    except ProtectedError:
+        messages.error(request, 'Service has protected records. Deactivate it instead.')
+    else:
+        messages.success(request, 'Service deleted successfully.')
+    return redirect_to_services(request)
 
 
 # =====================================================
@@ -828,14 +801,14 @@ def manage_bookings(request):
 
         'service',
 
-        'provider'
+        'provider__user'
 
     ).order_by('-created_at')
 
     # =========================================
     # SEARCH
     # =========================================
-    query = request.GET.get('q')
+    query = request.GET.get('q', '').strip()
 
     if query:
 
@@ -849,9 +822,9 @@ def manage_bookings(request):
     # =========================================
     # STATUS FILTER
     # =========================================
-    status = request.GET.get('status')
+    status = request.GET.get('status', '')
 
-    if status:
+    if status in ('pending', 'accepted', 'completed', 'cancelled', 'rejected'):
 
         bookings = bookings.filter(
             status=status
@@ -870,14 +843,17 @@ def manage_bookings(request):
         status='pending'
     ).count()
 
-    total_revenue = sum(
-
-        booking.amount
-
-        for booking in bookings.filter(
-            payment_status='success'
-        )
-    )
+    payment = request.GET.get('payment', '')
+    if payment == 'success':
+        bookings = bookings.filter(is_paid=True, payment_status='success')
+    elif payment == 'failed':
+        bookings = bookings.filter(payment_status='failed')
+    elif payment == 'pending':
+        bookings = bookings.filter(payment_status='pending')
+    total_bookings = bookings.count()
+    completed_bookings = bookings.filter(status='completed').count()
+    pending_bookings = bookings.filter(status='pending').count()
+    total_revenue = bookings.filter(is_paid=True, payment_status='success').aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
 
     # =========================================
     # CONTEXT
@@ -897,6 +873,8 @@ def manage_bookings(request):
         'pending_bookings': pending_bookings,
 
         'total_revenue': total_revenue,
+        'payment': payment,
+        'test_mode': getattr(settings, 'RAZORPAY_KEY_ID', '').startswith('rzp_test_'),
     }
 
     return render(
@@ -907,3 +885,106 @@ def manage_bookings(request):
 
         context
     )
+
+# =====================================================
+# SECURE PROVIDER DOCUMENT ACCESS
+# =====================================================
+@login_required
+@require_GET
+@never_cache
+def secure_provider_document(request, id, document):
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+
+    allowed_documents = {
+        'aadhar_card', 'passport_photo', 'cv', 'driving_license',
+    }
+    if document not in allowed_documents:
+        raise Http404("Invalid document.")
+
+    application = get_object_or_404(ProviderApplication, id=id)
+    asset = getattr(application, document, None)
+    if not asset or not asset.public_id:
+        raise Http404("Document not found.")
+    if asset.type != 'authenticated':
+        return HttpResponseForbidden("Document storage is not secure.")
+
+    secure_url = cloudinary.utils.private_download_url(
+        asset.public_id,
+        asset.format or '',
+        resource_type=asset.resource_type,
+        type='authenticated',
+        expires_at=int((timezone.now() + timedelta(minutes=5)).timestamp())
+    )
+    response = redirect(secure_url)
+    response['Referrer-Policy'] = 'no-referrer'
+    return response
+
+
+# =====================================================
+# CATEGORY MANAGEMENT
+# =====================================================
+@login_required
+@require_GET
+def manage_categories(request):
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+    categories = Category.objects.annotate(
+        service_count=Count('services')
+    ).order_by('name')
+    return render(request, 'admin_panel/categories.html', {
+        'categories': categories,
+        'form': CategoryForm(),
+        'total_categories': categories.count(),
+        'total_services': Service.objects.count(),
+    })
+
+
+@login_required
+@require_POST
+def add_category(request):
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+    form = CategoryForm(request.POST)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Category created successfully.")
+    else:
+        for errors in form.errors.values():
+            for error in errors:
+                messages.error(request, error)
+    return redirect('manage_categories')
+
+
+@login_required
+@require_POST
+def edit_category(request, id):
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+    category = get_object_or_404(Category, id=id)
+    form = CategoryForm(request.POST, instance=category)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Category updated successfully.")
+    else:
+        for errors in form.errors.values():
+            for error in errors:
+                messages.error(request, error)
+    return redirect('manage_categories')
+
+
+@login_required
+@require_POST
+def delete_category(request, id):
+    if not request.user.is_active or not is_admin(request.user):
+        return HttpResponseForbidden("Access denied.")
+    with transaction.atomic():
+        category = get_object_or_404(
+            Category.objects.select_for_update(), id=id
+        )
+        if category.services.exists():
+            messages.error(request, "Cannot delete a category containing services.")
+            return redirect('manage_categories')
+        category.delete()
+    messages.success(request, "Category deleted successfully.")
+    return redirect('manage_categories')

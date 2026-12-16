@@ -5,7 +5,6 @@ Django settings for service_platform project.
 from pathlib import Path
 import os
 
-import os
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -21,10 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =========================
 # 🔐 SECURITY
 # =========================
-SECRET_KEY = config(
-    'SECRET_KEY',
-    default='django-insecure-dev-key'
-)
+SECRET_KEY = config('SECRET_KEY')
 
 # ✅ PRODUCTION DEBUG
 DEBUG = config(
@@ -46,20 +42,37 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL')
 
 # ✅ ALLOWED HOSTS
 ALLOWED_HOSTS = [
-
-    '*',
+    host.strip()
+    for host in config(
+        'ALLOWED_HOSTS',
+        default='localhost,127.0.0.1,[::1]'
+    ).split(',')
+    if host.strip()
 ]
+
+RENDER_HOSTNAME = config(
+    'RENDER_EXTERNAL_HOSTNAME', default=''
+)
+
+if RENDER_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_HOSTNAME)
 
 
 # =========================
 # 🔐 CSRF TRUSTED ORIGINS
 # =========================
 CSRF_TRUSTED_ORIGINS = [
-
-    'https://*.onrender.com',
-
-    'https://*.ngrok-free.app',
+    origin.strip()
+    for origin in config(
+        'CSRF_TRUSTED_ORIGINS', default=''
+    ).split(',')
+    if origin.strip()
 ]
+
+if RENDER_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f'https://{RENDER_HOSTNAME}'
+    )
 
 
 # =========================
@@ -92,11 +105,10 @@ INSTALLED_APPS = [
 # =========================
 # ⚙️ MIDDLEWARE
 # =========================
-MIDDLEWARE = [
 
+MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
 
-    # ✅ WHITENOISE
     'whitenoise.middleware.WhiteNoiseMiddleware',
 
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -107,9 +119,9 @@ MIDDLEWARE = [
 
     'django.contrib.auth.middleware.AuthenticationMiddleware',
 
-    'users.middleware.AutoLogoutMiddleware',
-
     'django.contrib.messages.middleware.MessageMiddleware',
+
+    'users.middleware.AutoLogoutMiddleware',
 
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -381,8 +393,31 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 5242880
 # 🔐 AUTO LOGOUT SESSION
 # =========================
 
-SESSION_COOKIE_AGE = 300
+SESSION_COOKIE_AGE = 3600
 
 SESSION_SAVE_EVERY_REQUEST = True
 
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+# SERVICEHUB PRODUCTION SECURITY
+
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+
+SECURE_HSTS_SECONDS = config(
+    'SECURE_HSTS_SECONDS',
+    default=0,
+    cast=int
+) if not DEBUG else 0
+
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+if config('RENDER', default=False, cast=bool):
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https'
+    )

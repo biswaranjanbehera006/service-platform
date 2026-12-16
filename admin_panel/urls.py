@@ -21,13 +21,20 @@ urlpatterns = [
         name='user_contacts'
     ),
 
-    # =====================================================
+        # =====================================================
     # 📋 PROVIDER REQUESTS
     # =====================================================
     path(
         'provider-requests/',
         views.provider_requests,
         name='provider_requests'
+    ),
+
+    # 🔐 SECURE DOCUMENT ACCESS
+    path(
+        'provider-requests/<int:id>/document/<str:document>/',
+        views.secure_provider_document,
+        name='secure_provider_document'
     ),
 
     path(
@@ -89,6 +96,36 @@ urlpatterns = [
         views.provider_reviews,
         name='provider_reviews'
     ),
+
+    # =========================
+    # CATEGORY MANAGEMENT
+    # =========================
+
+    path(
+        'categories/',
+        views.manage_categories,
+        name='manage_categories'
+    ),
+
+    path(
+        'categories/add/',
+        views.add_category,
+        name='add_category'
+    ),
+
+    path(
+        'categories/edit/<int:id>/',
+        views.edit_category,
+        name='edit_category'
+    ),
+
+    path(
+        'categories/delete/<int:id>/',
+        views.delete_category,
+        name='delete_category'
+    ),
+
+
 
     # =====================================================
     # 🛠 SERVICE MANAGEMENT

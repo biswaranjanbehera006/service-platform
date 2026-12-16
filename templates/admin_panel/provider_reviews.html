@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'admin_panel/layout.html' %}
 
-{% block content %}
+{% block admin_content %}
 
 <div class="reviews-page">
 
@@ -11,7 +11,7 @@
             <div>
 
                 <h2 class="page-title">
-                    ⭐ Provider Reviews
+                    <span class="review-star">&#9733;</span> Provider Reviews
                 </h2>
 
                 <p class="page-subtitle">
@@ -39,11 +39,11 @@
 
                 <div class="col-lg-8">
 
-                    <h3 class="fw-bold text-white">
+                    <h3 class="fw-bold ">
                         {{ provider.user.username }}
                     </h3>
 
-                    <p class="text-light opacity-75">
+                    <p class="">
                         {{ provider.user.email }}
                     </p>
 
@@ -64,10 +64,10 @@
                 <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
 
                     <div class="rating-circle">
-                        ⭐ {{ provider.rating|default:"0" }}
+                        <span class="review-star">&#9733;</span> {{ provider.rating|default:"0" }}
                     </div>
 
-                    <small class="text-light opacity-75">
+                    <small class="">
                         Average Rating
                     </small>
 
@@ -89,18 +89,18 @@
 
                         <div>
 
-                            <h5 class="fw-bold text-white mb-1">
+                            <h5 class="fw-bold  mb-1">
                                 {{ booking.user.username }}
                             </h5>
 
-                            <small class="text-light opacity-75">
+                            <small class="">
                                 {{ booking.created_at|date:"d M Y" }}
                             </small>
 
                         </div>
 
                         <span class="rating-badge">
-                            ⭐ {{ booking.rating }}/5
+                            <span class="review-star">&#9733;</span> {{ booking.rating }}/5
                         </span>
 
                     </div>
@@ -123,7 +123,7 @@
 
                         {% else %}
 
-                            <span class="text-light opacity-75">
+                            <span class="">
                                 No review message
                             </span>
 
@@ -176,9 +176,9 @@
     radial-gradient(circle at top right, rgba(255,0,255,.15), transparent 30%),
     linear-gradient(
         135deg,
-        #020617 0%,
-        #081120 40%,
-        #0f172a 100%
+        #f3f0e7 0%,
+        #f8f5ef 40%,
+        #f8f5ef 100%
     );
 
 }
@@ -203,7 +203,7 @@
 
 .page-title{
 
-    color:#fff;
+    color:#292824;
 
     font-weight:800;
 
@@ -215,7 +215,7 @@
 
 .page-subtitle{
 
-    color:#94a3b8;
+    color:#6d665b;
 
     font-size:1.1rem;
 
@@ -223,7 +223,7 @@
 
 .provider-name{
 
-    color:#00f5ff;
+    color:#a65f40;
 
     font-weight:700;
 
@@ -233,7 +233,7 @@
 
     text-decoration:none;
 
-    color:#fff;
+    color:#292824;
 
     padding:14px 28px;
 
@@ -244,9 +244,9 @@
     background:
     linear-gradient(
         135deg,
-        #00f5ff,
-        #7b2cff,
-        #ff0080
+        #a65f40,
+        #a65f40,
+        #a65f40
     );
 
     transition:.3s;
@@ -255,7 +255,7 @@
 
 .back-btn:hover{
 
-    color:#fff;
+    color:#292824;
 
     transform:translateY(-3px);
 
@@ -272,7 +272,7 @@
         rgba(30,41,59,.95)
     );
 
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid rgba(41,40,36,.08);
 
     border-radius:30px;
 
@@ -280,8 +280,7 @@
 
     backdrop-filter:blur(20px);
 
-    box-shadow:
-    0 10px 40px rgba(0,0,0,.35);
+    box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
 }
 
@@ -290,11 +289,11 @@
     background:
     linear-gradient(
         135deg,
-        #00f5ff,
-        #7b2cff
+        #a65f40,
+        #a65f40
     );
 
-    color:white;
+    color:#292824;
 
     padding:10px 18px;
 
@@ -320,7 +319,7 @@
 
     border-radius:24px;
 
-    color:white;
+    color:#292824;
 
     font-size:2.2rem;
 
@@ -329,12 +328,11 @@
     background:
     linear-gradient(
         135deg,
-        #ff0080,
-        #7b2cff
+        #a65f40,
+        #a65f40
     );
 
-    box-shadow:
-    0 0 25px rgba(255,0,128,.25);
+    box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
 }
 
@@ -351,7 +349,7 @@
         rgba(30,41,59,.95)
     );
 
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid rgba(41,40,36,.08);
 
     border-radius:25px;
 
@@ -365,8 +363,7 @@
 
     transform:translateY(-6px);
 
-    box-shadow:
-    0 10px 30px rgba(0,255,255,.12);
+    box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
 }
 
@@ -394,7 +391,7 @@
     background:
     rgba(0,245,255,.12);
 
-    color:#00f5ff;
+    color:#a65f40;
 
     padding:8px 15px;
 
@@ -407,15 +404,15 @@
 .review-box{
 
     background:
-    rgba(255,255,255,.04);
+    rgba(41,40,36,.04);
 
-    border:1px solid rgba(255,255,255,.06);
+    border:1px solid rgba(41,40,36,.06);
 
     border-radius:15px;
 
     padding:20px;
 
-    color:#fff;
+    color:#292824;
 
     line-height:1.8;
 
@@ -431,7 +428,7 @@
 
     border-radius:30px;
 
-    color:white;
+    color:#292824;
 
     background:
     linear-gradient(
@@ -440,7 +437,7 @@
         rgba(30,41,59,.95)
     );
 
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid rgba(41,40,36,.08);
 
 }
 
@@ -496,6 +493,60 @@
 
 }
 
+</style>
+
+<style>{% include "admin_panel/theme_overrides.html" %}</style>
+
+<style>
+.reviews-page {
+    background: #F8F5EF !important;
+    color: #292824 !important;
+}
+
+.reviews-page .provider-card,
+.reviews-page .review-card,
+.reviews-page .empty-card {
+    background: #EAE2D6 !important;
+    color: #292824 !important;
+    border: 1px solid #EAE2D6 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.reviews-page h2,
+.reviews-page h3,
+.reviews-page h4,
+.reviews-page h5,
+.reviews-page p,
+.reviews-page small {
+    color: #292824 !important;
+}
+
+.reviews-page .provider-name,
+.reviews-page .review-star {
+    color: #B76E50 !important;
+}
+
+.reviews-page .back-btn,
+.reviews-page .service-badge,
+.reviews-page .rating-badge,
+.reviews-page .rating-circle {
+    background: #B76E50 !important;
+    color: #292824 !important;
+    box-shadow: none !important;
+}
+
+.reviews-page .rating-circle .review-star,
+.reviews-page .rating-badge .review-star {
+    color: #292824 !important;
+}
+
+.reviews-page .service-tag,
+.reviews-page .review-box {
+    background: #F8F5EF !important;
+    color: #292824 !important;
+    border-color: #EAE2D6 !important;
+}
 </style>
 
 {% endblock %}

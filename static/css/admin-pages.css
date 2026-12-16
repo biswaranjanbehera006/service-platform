@@ -1,0 +1,27 @@
+body:has(.sh-admin){background:#f3f0e7!important;color:#292824!important}.sh-admin{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:80vh;background:#f3f0e7;color:#292824}.sh-admin-sidebar{background:#292824;color:#f3f0e7;padding:30px 18px}.sh-admin-sidebar h2{font:30px Georgia,serif;color:#fff!important}.sh-admin-sidebar h2 span{color:#cf9275}.sh-admin-sidebar p{color:#d5c9b9;font-size:13px;margin-bottom:30px}.sh-admin-sidebar nav{display:grid;gap:5px}.sh-admin-sidebar a{display:flex;gap:12px;align-items:center;color:#eee7dc!important;text-decoration:none;padding:12px;border-radius:5px;font-size:14px}.sh-admin-sidebar a:hover,.sh-admin-sidebar a.selected{background:#a65f40;color:white!important}.sh-admin-main{min-width:0;padding:16px;overflow-wrap:anywhere}.sh-admin-main .table-responsive{overflow-x:auto}.sh-admin-main h1,.sh-admin-main h2,.sh-admin-main .page-title{font-family:Georgia,serif}.sh-admin-main .glass-card,.sh-admin-main .chart-box,.sh-admin-main .quick-action{background:#fffdf8!important;border:1px solid #ddd5c8!important;border-radius:10px!important;color:#292824!important}.sh-admin-main .text-muted{color:#6d665b!important}.sh-admin-main .form-control,.sh-admin-main .form-select,.sh-admin-main input:not([type=checkbox]):not([type=radio]),.sh-admin-main textarea{background:#fffdf8!important;color:#292824!important;border-color:#cfc5b7!important}.sh-admin-main .table{--bs-table-bg:#fffdf8;--bs-table-color:#292824;--bs-table-border-color:#ddd5c8;--bs-table-hover-color:#292824;--bs-table-hover-bg:#eee7dc}.sh-admin-main .modal-content{background:#fffdf8!important;color:#292824!important}.sh-admin-main .action-btn,.sh-admin-main .custom-badge,.sh-admin-main .badge,.sh-admin-main .btn-primary{color:white!important}.sh-admin-main .custom-btn{color:#87472f!important;border:1px solid #a65f40!important}.sh-admin-main .custom-btn:hover{color:white!important;background:#a65f40!important}.sh-admin-main img{max-width:100%}.sh-admin-main .text-white{color:#292824!important}.sh-admin-main .badge.text-white,.sh-admin-main .btn.text-white{color:white!important}@media(max-width:900px){.sh-admin{grid-template-columns:1fr}.sh-admin-sidebar{padding:16px}.sh-admin-sidebar p{margin-bottom:12px}.sh-admin-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-admin-main{padding:8px}.sh-admin-main .table-responsive{max-width:100%}}
+
+/* ServiceHub Final Sidebar Theme */
+
+.sh-admin .sh-admin-sidebar {
+    background: #EAE2D6 !important;
+    background-image: none !important;
+    color: #292824 !important;
+}
+
+.sh-admin .sh-admin-sidebar h2,
+.sh-admin .sh-admin-sidebar p,
+.sh-admin .sh-admin-sidebar nav a,
+.sh-admin .sh-admin-sidebar nav a i {
+    color: #292824 !important;
+}
+
+.sh-admin .sh-admin-sidebar h2 span {
+    color: #B76E50 !important;
+}
+
+.sh-admin .sh-admin-sidebar nav a:hover,
+.sh-admin .sh-admin-sidebar nav a.selected {
+    background: #B76E50 !important;
+    background-image: none !important;
+    color: #292824 !important;
+}

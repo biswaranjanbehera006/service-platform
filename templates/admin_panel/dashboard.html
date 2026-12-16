@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'admin_panel/layout.html' %}
 
-{% block content %}
+{% block admin_content %}
 
 <style>
 
@@ -9,16 +9,16 @@
         background:
         linear-gradient(
             135deg,
-            #020617,
-            #0f172a,
-            #111827
+            #f3f0e7,
+            #f8f5ef,
+            #eae2d6
         );
 
         min-height:
         100vh;
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -40,10 +40,10 @@
     .glass-card{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         backdrop-filter:
         blur(16px);
@@ -51,8 +51,7 @@
         border-radius:
         28px;
 
-        box-shadow:
-        0 8px 30px rgba(0,0,0,0.25);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
         transition:
         0.3s ease;
@@ -64,8 +63,7 @@
         transform:
         translateY(-4px);
 
-        box-shadow:
-        0 15px 35px rgba(0,0,0,0.35);
+        box-shadow: 0 2px 12px rgba(41,40,36,.06);
 
     }
 
@@ -76,14 +74,14 @@
     .text-muted{
 
         color:
-        rgba(255,255,255,0.65) !important;
+        rgba(41,40,36,0.65) !important;
 
     }
 
     h1,h2,h3,h4,h5,h6{
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -96,13 +94,13 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         border:none;
 
-        color:white;
+        color:#292824;
 
         padding:
         10px 18px;
@@ -122,13 +120,13 @@
     .custom-btn{
 
         background:
-        rgba(255,255,255,0.05);
+        rgba(41,40,36,0.05);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         color:
-        white;
+        #292824;
 
         border-radius:
         50px;
@@ -149,12 +147,12 @@
         background:
         linear-gradient(
             135deg,
-            #7c3aed,
-            #06b6d4
+            #a65f40,
+            #a65f40
         );
 
         color:
-        white;
+        #292824;
 
         transform:
         translateY(-2px);
@@ -195,7 +193,7 @@
         background:
         rgba(168,85,247,0.15);
 
-        color:#c084fc;
+        color:#87472f;
 
     }
 
@@ -204,7 +202,7 @@
         background:
         rgba(6,182,212,0.15);
 
-        color:#22d3ee;
+        color:#87472f;
 
     }
 
@@ -213,7 +211,7 @@
         background:
         rgba(34,197,94,0.15);
 
-        color:#4ade80;
+        color:#237044;
 
     }
 
@@ -222,7 +220,7 @@
         background:
         rgba(239,68,68,0.15);
 
-        color:#f87171;
+        color:#a33333;
 
     }
 
@@ -233,7 +231,7 @@
     .chart-box{
 
         background:
-        rgba(255,255,255,0.04);
+        rgba(41,40,36,0.04);
 
         border-radius:
         24px;
@@ -250,16 +248,16 @@
     .quick-action{
 
         background:
-        rgba(255,255,255,0.04);
+        rgba(41,40,36,0.04);
 
         border:
-        1px solid rgba(255,255,255,0.08);
+        1px solid rgba(41,40,36,0.08);
 
         border-radius:
         26px;
 
         color:
-        white;
+        #292824;
 
         transition:
         0.3s ease;
@@ -282,7 +280,7 @@
         translateY(-4px);
 
         color:
-        white;
+        #292824;
 
     }
 
@@ -334,7 +332,7 @@
 
                 <h1 class="fw-bold mt-3 mb-1">
 
-                    Admin Dashboard 🚀
+                    Admin Dashboard
 
                 </h1>
 
@@ -402,7 +400,7 @@
 
                         <span class="badge bg-primary rounded-pill px-3 py-2">
 
-                            Active Accounts
+                            All Accounts
 
                         </span>
 
@@ -484,7 +482,7 @@
 
                         <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
 
-                            Verified Experts
+                            Provider Profiles
 
                         </span>
 
@@ -545,6 +543,12 @@
 
     </div>
 
+    <div class="row g-4 mb-4">
+        <div class="col-md-4"><div class="glass-card p-4"><small class="text-muted">Categories</small><h3>{{ total_categories }}</h3></div></div>
+        <div class="col-md-4"><div class="glass-card p-4"><small class="text-muted">Services</small><h3>{{ total_services }}</h3></div></div>
+        <div class="col-md-4"><div class="glass-card p-4"><small class="text-muted">Confirmed {% if test_mode %}test {% endif %}payments</small><h3>{{ successful_payments }}</h3></div></div>
+    </div>
+    {% if test_mode %}<p class="text-muted">Demo payments only. No real revenue collected by test transactions.</p>{% endif %}
     <!-- ANALYTICS -->
     <div class="row g-4 mb-4">
 
@@ -573,7 +577,7 @@
 
                     <span class="custom-badge">
 
-                        Live Analytics
+                        Last 7 days
 
                     </span>
 
@@ -593,13 +597,13 @@
 
                             <small class="text-muted">
 
-                                Total Revenue
+                                {% if test_mode %}Test Revenue{% else %}Recorded Payments{% endif %}
 
                             </small>
 
                             <h3 class="fw-bold mt-2">
 
-                                ₹{{ total_revenue }}
+                                ₹{{ total_revenue|floatformat:2 }}
 
                             </h3>
 
@@ -670,7 +674,7 @@
 
                         <small class="text-muted">
 
-                            Latest platform activities
+                            Latest booking and contact records
 
                         </small>
 
@@ -678,116 +682,20 @@
 
                     <span class="badge bg-success rounded-pill">
 
-                        Live
+                        Recent
 
                     </span>
 
                 </div>
 
-                <!-- ITEM -->
+                {% for activity in recent_activity %}
                 <div class="d-flex align-items-start gap-3 mb-4">
-
-                    <div class="activity-icon bg-purple">
-
-                        <i class="bi bi-person-plus-fill"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h6 class="fw-semibold mb-1">
-
-                            New User Registered
-
-                        </h6>
-
-                        <small class="text-muted">
-
-                            Customer joined the platform
-
-                        </small>
-
-                    </div>
-
+                    <div class="activity-icon {{ activity.color }} flex-shrink-0"><i class="bi {{ activity.icon }}"></i></div>
+                    <div class="text-break"><h6 class="fw-semibold mb-1">{{ activity.title }}</h6>
+                    <small class="text-muted">{{ activity.detail }}</small><br>
+                    <small class="text-muted">{{ activity.time|date:"d M Y, h:i A" }}</small></div>
                 </div>
-
-                <div class="d-flex align-items-start gap-3 mb-4">
-
-                    <div class="activity-icon bg-green">
-
-                        <i class="bi bi-calendar-check-fill"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h6 class="fw-semibold mb-1">
-
-                            Booking Completed
-
-                        </h6>
-
-                        <small class="text-muted">
-
-                            Service completed successfully
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-                <div class="d-flex align-items-start gap-3 mb-4">
-
-                    <div class="activity-icon bg-cyan">
-
-                        <i class="bi bi-tools"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h6 class="fw-semibold mb-1">
-
-                            Provider Joined
-
-                        </h6>
-
-                        <small class="text-muted">
-
-                            New provider application submitted
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-                <div class="d-flex align-items-start gap-3">
-
-                    <div class="activity-icon bg-red">
-
-                        <i class="bi bi-envelope-fill"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h6 class="fw-semibold mb-1">
-
-                            New Contact Message
-
-                        </h6>
-
-                        <small class="text-muted">
-
-                            User contacted support team
-
-                        </small>
-
-                    </div>
-
-                </div>
+                {% empty %}<p class="text-muted">No recent records.</p>{% endfor %}
 
             </div>
 
@@ -795,7 +703,7 @@
 
     </div>
 
-    <!-- QUICK ACTIONS -->
+    {% comment %} <!-- QUICK ACTIONS -->
     <div class="glass-card p-4">
 
         <div class="mb-4">
@@ -816,7 +724,7 @@
 
         <div class="row g-4">
 
-            <div class="col-xl-2 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
 
                 <a
                     href="/admin-panel/users/"
@@ -835,7 +743,7 @@
 
             </div>
 
-            <div class="col-xl-2 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
 
                 <a
                     href="/admin-panel/providers/"
@@ -854,7 +762,15 @@
 
             </div>
 
-            <div class="col-xl-2 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <a href="{% url 'manage_categories' %}"
+                   class="quick-action d-block text-center py-4 h-100">
+                    <i class="bi bi-folder-fill display-6 d-block mb-3"></i>
+                    <span class="fw-semibold">Categories</span>
+                </a>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
 
                 <a
                     href="/admin-panel/services/"
@@ -873,7 +789,7 @@
 
             </div>
 
-            <div class="col-xl-2 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
 
                 <a
                     href="/admin-panel/provider-requests/"
@@ -892,7 +808,7 @@
 
             </div>
 
-            <div class="col-xl-2 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
 
                 <a
                     href="/admin-panel/contacts/"
@@ -911,7 +827,7 @@
 
             </div>
 
-            <div class="col-xl-2 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
 
                 <a
                     href="{% url 'manage_bookings' %}"
@@ -936,8 +852,10 @@
 
     <div class="py-4"></div>
 
-</div>
+</div> {% endcomment %}
 
+{{ chart_labels|json_script:"booking-labels" }}
+{{ chart_data|json_script:"booking-data" }}
 <!-- CHART JS -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -945,31 +863,23 @@
 
 const ctx = document.getElementById('bookingChart');
 
-new Chart(ctx, {
+if (typeof Chart !== "undefined") new Chart(ctx, {
 
     type: 'line',
 
     data: {
 
-        labels: [
-            'Mon',
-            'Tue',
-            'Wed',
-            'Thu',
-            'Fri',
-            'Sat',
-            'Sun'
-        ],
+        labels: JSON.parse(document.getElementById("booking-labels").textContent),
 
         datasets: [{
 
             label: 'Bookings',
 
-            data: [4, 7, 5, 12, 8, 15, 10],
+            data: JSON.parse(document.getElementById("booking-data").textContent),
 
-            borderColor:'#06b6d4',
+            borderColor:'#B76E50',
 
-            backgroundColor:'rgba(6,182,212,0.12)',
+            backgroundColor:'#EAE2D6',
 
             borderWidth:3,
 
@@ -977,7 +887,7 @@ new Chart(ctx, {
 
             fill:true,
 
-            pointBackgroundColor:'#7c3aed',
+            pointBackgroundColor:'#B76E50',
 
             pointRadius:5
 
@@ -994,7 +904,7 @@ new Chart(ctx, {
 
                 labels: {
 
-                    color:'white'
+                    color:'#292824'
                 }
             }
         },
@@ -1005,25 +915,27 @@ new Chart(ctx, {
 
                 ticks: {
 
-                    color:'rgba(255,255,255,0.7)'
+                    color:'#292824'
                 },
 
                 grid: {
 
-                    color:'rgba(255,255,255,0.05)'
+                    color:'#EAE2D6'
                 }
             },
 
             y: {
+                beginAtZero: true,
 
                 ticks: {
+                    precision: 0,
 
-                    color:'rgba(255,255,255,0.7)'
+                    color:'#292824'
                 },
 
                 grid: {
 
-                    color:'rgba(255,255,255,0.05)'
+                    color:'#EAE2D6'
                 }
             }
         }
@@ -1032,4 +944,4 @@ new Chart(ctx, {
 
 </script>
 
-{% endblock %}
+<style>{% include "admin_panel/theme_overrides.html" %}</style>{% endblock %}

@@ -1,6 +1,8 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-import random
+import secrets
+from datetime import timedelta
+from django.utils import timezone
 
 # ☁️ CLOUDINARY
 from cloudinary.models import CloudinaryField
@@ -73,49 +75,61 @@ class User(AbstractUser):
         return self.username
 
 
+
 # =========================================
-# 🔐 EMAIL OTP MODEL
+# 🔐 SECURE EMAIL OTP MODEL
 # =========================================
 class EmailOTP(models.Model):
 
-    # 👤 USER
+    PURPOSE_CHOICES = (
+        ('verification', 'Email Verification'),
+        ('password_reset', 'Password Reset'),
+    )
+
     user = models.ForeignKey(
-
         User,
-
         on_delete=models.CASCADE
     )
 
-    # 🔢 OTP
-    otp = models.CharField(
+    otp = models.CharField(max_length=6)
 
-        max_length=6
-    )
-
-    # ⏱ CREATED TIME
     created_at = models.DateTimeField(
-
         auto_now_add=True
     )
 
-    # =========================================
-    # 🔥 GENERATE OTP
-    # =========================================
+    purpose = models.CharField(
+        max_length=20,
+        choices=PURPOSE_CHOICES,
+        default='verification'
+    )
+
+    is_used = models.BooleanField(default=False)
+
+    attempts = models.PositiveIntegerField(default=0)
+
     def generate_otp(self):
-
         self.otp = str(
-
-            random.randint(
-                100000,
-                999999
-            )
+            100000 + secrets.randbelow(900000)
         )
 
+        self.created_at = timezone.now()
+        self.is_used = False
+        self.attempts = 0
         self.save()
 
-    # =========================================
-    # 🔥 STRING
-    # =========================================
-    def __str__(self):
+        return self.otp
 
-        return f"{self.user.email} - {self.otp}"
+    def is_expired(self):
+        return timezone.now() >= (
+            self.created_at + timedelta(minutes=5)
+        )
+
+    def is_valid(self):
+        return (
+            not self.is_used
+            and not self.is_expired()
+            and self.attempts < 5
+        )
+
+    def __str__(self):
+        return f"{self.user.email} - {self.purpose}"

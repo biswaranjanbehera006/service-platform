@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.contrib import auth
 from django.shortcuts import redirect
 from django.contrib import messages
